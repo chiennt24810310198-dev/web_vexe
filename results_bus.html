@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kết quả tìm vé - VéXe</title>
+  <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700;800&family=Be+Vietnam+Pro:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/global.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+   <link rel="stylesheet" href="assets/css/pages/results.css">
+</head>
+<body>
+    
+
+<!-- HEADER -->
+<header>
+  <div class="header-inner">
+    <a href="index.html" class="logo">
+      <div class="logo-icon">VX</div>
+      <span class="logo-text">Vé<span>Xe</span></span>
+    </a>
+    <div class="header-search">
+      <div class="hs-seg">🚌 Xe khách</div>
+      <div class="hs-sep">|</div>
+      <div class="hs-seg">
+        <span>Hà Nội</span>
+        <span class="hs-arrow">→</span>
+        <span>TP. Hồ Chí Minh</span>
+      </div>
+      <div class="hs-sep">|</div>
+      <div class="hs-date">Thứ Sáu, 16/05/2026</div>
+      <button class="hs-edit" onclick="window.location.href='index.html'">Sửa</button>
+    </div>
+    <div style="color:rgba(255,255,255,0.7);font-size:13px;white-space:nowrap;">📞 0983879606</div>
+  </div>
+</header>
+
+<!-- BREADCRUMB -->
+<div class="breadcrumb">
+  <div class="breadcrumb-inner">
+    <a href="index.html">Trang chủ</a>
+    <span class="breadcrumb-sep">›</span>
+    <a href="#">Xe khách</a>
+    <span class="breadcrumb-sep">›</span>
+    <span>Hà Nội → TP. Hồ Chí Minh</span>
+  </div>
+</div>
+
+<!-- MAIN -->
+<div class="main-wrap">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <h3>🎛️ Bộ lọc</h3>
+      <button class="btn-reset">Xóa lọc</button>
+    </div>
+
+    <div class="filter-section">
+      <div class="filter-title">💰 Khoảng giá</div>
+      <div class="price-range">
+        <input type="range" min="50000" max="800000" value="500000" step="10000">
+        <div class="price-labels">
+          <span>50.000đ</span>
+          <span class="price-val">500.000đ</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="filter-section">
+      <div class="filter-title">🕐 Giờ khởi hành</div>
+      <div class="time-chips">
+        <div class="time-chip selected"><span class="time-chip-icon">🌅</span><span class="time-chip-label">Sáng sớm</span><span class="time-chip-range">00:00–06:00</span></div>
+        <div class="time-chip selected"><span class="time-chip-icon">☀️</span><span class="time-chip-label">Buổi sáng</span><span class="time-chip-range">06:00–12:00</span></div>
+        <div class="time-chip selected"><span class="time-chip-icon">🌤️</span><span class="time-chip-label">Buổi chiều</span><span class="time-chip-range">12:00–18:00</span></div>
+        <div class="time-chip selected"><span class="time-chip-icon">🌙</span><span class="time-chip-label">Buổi tối</span><span class="time-chip-range">18:00–24:00</span></div>
+      </div>
+    </div>
+
+    <div class="filter-section">
+      <div class="filter-title">🚌 Nhà xe</div>
+      <div class="filter-options">
+        <label class="filter-opt"><input type="checkbox" checked><span class="filter-opt-label">Phương Trang</span><span class="filter-count">12</span></label>
+        <label class="filter-opt"><input type="checkbox" checked><span class="filter-opt-label">Thành Bưởi</span><span class="filter-count">8</span></label>
+        <label class="filter-opt"><input type="checkbox" checked><span class="filter-opt-label">Hoàng Long</span><span class="filter-count">6</span></label>
+        <label class="filter-opt"><input type="checkbox"><span class="filter-opt-label">Kumho Samco</span><span class="filter-count">5</span></label>
+        <label class="filter-opt"><input type="checkbox"><span class="filter-opt-label">Hà Sơn Hải Vân</span><span class="filter-count">4</span></label>
+      </div>
+    </div>
+
+    <div class="filter-section">
+      <div class="filter-title">💺 Loại xe</div>
+      <div class="filter-options">
+        <label class="filter-opt"><input type="checkbox" checked><span class="filter-opt-label">Limousine</span><span class="filter-count">9</span></label>
+        <label class="filter-opt"><input type="checkbox" checked><span class="filter-opt-label">Giường nằm</span><span class="filter-count">18</span></label>
+        <label class="filter-opt"><input type="checkbox" checked><span class="filter-opt-label">Ghế ngồi</span><span class="filter-count">8</span></label>
+      </div>
+    </div>
+
+    <div class="filter-section">
+      <div class="filter-title">✨ Tiện ích</div>
+      <div class="filter-options">
+        <label class="filter-opt"><input type="checkbox"><span class="filter-opt-label">Có WiFi</span></label>
+        <label class="filter-opt"><input type="checkbox"><span class="filter-opt-label">Có điều hòa</span></label>
+        <label class="filter-opt"><input type="checkbox"><span class="filter-opt-label">Có cổng sạc USB</span></label>
+        <label class="filter-opt"><input type="checkbox"><span class="filter-opt-label">Đón tại nhà</span></label>
+      </div>
+    </div>
+  </aside>
+
+  <!-- RESULTS -->
+  <div class="results-col">
+
+    <!-- Date tabs -->
+    <div class="date-tabs">
+      <button class="date-tab"><span class="date-tab-day">Chủ nhật</span><span class="date-tab-date">17/05</span><span class="date-tab-price">từ 280.000đ</span></button>
+      <button class="date-tab active"><span class="date-tab-day">Thứ hai</span><span class="date-tab-date">18/05</span><span class="date-tab-price">từ 250.000đ</span></button>
+      <button class="date-tab"><span class="date-tab-day">Thứ Ba</span><span class="date-tab-date">19/05</span><span class="date-tab-price">từ 320.000đ</span></button>
+      <button class="date-tab"><span class="date-tab-day">Chủ Tư</span><span class="date-tab-date">20/05</span><span class="date-tab-price">từ 310.000đ</span></button>
+      <button class="date-tab"><span class="date-tab-day">Thứ Năm</span><span class="date-tab-date">21/05</span><span class="date-tab-price">từ 260.000đ</span></button>
+    </div>
+
+    <!-- Sort bar -->
+    <div class="results-bar">
+      <div class="results-count">Tìm thấy <strong>4</strong> chuyến xe · <span style="color:var(--gray)">Hà Nội → TP. Hồ Chí Minh</span></div>
+      <div class="sort-wrap">
+        <span class="sort-label">Sắp xếp:</span>
+        <div class="sort-btns">
+          <button class="sort-btn active">Giá thấp nhất</button>
+          <button class="sort-btn">Khởi hành sớm</button>
+          <button class="sort-btn">Đánh giá cao</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── CARD 1: Phương Trang Limousine ── -->
+    <div class="trip-card">
+      <div class="trip-card-top">
+        <div class="bus-info">
+          <div class="bus-logo">🚌</div>
+          <div class="bus-meta">
+            <span class="bus-name">Phương Trang</span>
+            <span class="bus-type-badge limousine">Limousine</span>
+          </div>
+          <div class="bus-rating">
+            <span class="star">★</span> 4.8 · 1.240 đánh giá
+          </div>
+        </div>
+        <div class="trip-times">
+          <div class="time-point">
+            <div class="time-big">07:00</div>
+            <div class="time-city">Hà Nội</div>
+          </div>
+          <div class="trip-line">
+            <div class="duration-badge">⏱ 14 giờ 30 phút</div>
+            <div class="trip-line-bar"></div>
+          </div>
+          <div class="time-point">
+            <div class="time-big">21:30</div>
+            <div class="time-city">TP. HCM</div>
+          </div>
+        </div>
+        <div class="trip-cta">
+          <div class="trip-price">
+            <div class="price-orig">350.000đ</div>
+            <div class="price-main sale">280.000đ</div>
+            <div class="price-unit">/ người</div>
+          </div>
+          <div class="seat-left few">⚡ Còn 3 ghế</div>
+          <button class="btn-book">Đặt vé</button>
+        </div>
+      </div>
+      <div class="trip-card-bottom">
+        <div class="amenity"><span class="amenity-icon">❄️</span> Điều hòa</div>
+        <div class="amenity"><span class="amenity-icon">📶</span> WiFi</div>
+        <div class="amenity"><span class="amenity-icon">🔌</span> Sạc USB</div>
+        <div class="amenity"><span class="amenity-icon">🍱</span> Bữa nhẹ</div>
+        <div class="amenity"><span class="amenity-icon">🏠</span> Đón tại nhà</div>
+        <div class="sale-tag">🔥 Giảm 20%</div>
+      </div>
+    </div>
+
+    <!-- ── CARD 2: Thành Bưởi Giường Nằm ── -->
+    <div class="trip-card">
+      <div class="trip-card-top">
+        <div class="bus-info">
+          <div class="bus-logo">🚍</div>
+          <div class="bus-meta">
+            <span class="bus-name">Thành Bưởi</span>
+            <span class="bus-type-badge sleeper">Giường nằm</span>
+          </div>
+          <div class="bus-rating">
+            <span class="star">★</span> 4.6 · 876 đánh giá
+          </div>
+        </div>
+        <div class="trip-times">
+          <div class="time-point">
+            <div class="time-big">18:30</div>
+            <div class="time-city">Hà Nội</div>
+          </div>
+          <div class="trip-line">
+            <div class="duration-badge">⏱ 15 giờ 00 phút</div>
+            <div class="trip-line-bar"></div>
+          </div>
+          <div class="time-point">
+            <div class="time-big">09:30</div>
+            <div class="time-city">TP. HCM</div>
+          </div>
+        </div>
+        <div class="trip-cta">
+          <div class="trip-price">
+            <div class="price-main">310.000đ</div>
+            <div class="price-unit">/ người</div>
+          </div>
+          <div class="seat-left ok">✓ Còn nhiều chỗ</div>
+          <button class="btn-book">Đặt vé</button>
+        </div>
+      </div>
+      <div class="trip-card-bottom">
+        <div class="amenity"><span class="amenity-icon">❄️</span> Điều hòa</div>
+        <div class="amenity"><span class="amenity-icon">📶</span> WiFi</div>
+        <div class="amenity"><span class="amenity-icon">🔌</span> Sạc USB</div>
+        <div class="amenity"><span class="amenity-icon">🛏️</span> Giường nằm đôi</div>
+      </div>
+    </div>
+
+    <!-- ── CARD 3: Hoàng Long VIP ── -->
+    <div class="trip-card">
+      <div class="trip-card-top">
+        <div class="bus-info">
+          <div class="bus-logo">🚎</div>
+          <div class="bus-meta">
+            <span class="bus-name">Hoàng Long</span>
+            <span class="bus-type-badge limousine">Limousine VIP</span>
+          </div>
+          <div class="bus-rating">
+            <span class="star">★</span> 4.7 · 512 đánh giá
+          </div>
+        </div>
+        <div class="trip-times">
+          <div class="time-point">
+            <div class="time-big">20:00</div>
+            <div class="time-city">Hà Nội</div>
+          </div>
+          <div class="trip-line">
+            <div class="duration-badge">⏱ 14 giờ 00 phút</div>
+            <div class="trip-line-bar"></div>
+          </div>
+          <div class="time-point">
+            <div class="time-big">10:00</div>
+            <div class="time-city">TP. HCM</div>
+          </div>
+        </div>
+        <div class="trip-cta">
+          <div class="trip-price">
+            <div class="price-orig">500.000đ</div>
+            <div class="price-main sale">420.000đ</div>
+            <div class="price-unit">/ người</div>
+          </div>
+          <div class="seat-left few">⚡ Còn 5 ghế</div>
+          <button class="btn-book">Đặt vé</button>
+        </div>
+      </div>
+      <div class="trip-card-bottom">
+        <div class="amenity"><span class="amenity-icon">❄️</span> Điều hòa</div>
+        <div class="amenity"><span class="amenity-icon">📶</span> WiFi tốc độ cao</div>
+        <div class="amenity"><span class="amenity-icon">🔌</span> Sạc USB & Ổ cắm</div>
+        <div class="amenity"><span class="amenity-icon">🍱</span> Bữa ăn đầy đủ</div>
+        <div class="amenity"><span class="amenity-icon">🏠</span> Đón tại nhà</div>
+        <div class="sale-tag">🔥 Giảm 16%</div>
+      </div>
+    </div>
+
+    <!-- ── CARD 4: Kumho Samco Ghế Ngồi ── -->
+    <div class="trip-card">
+      <div class="trip-card-top">
+        <div class="bus-info">
+          <div class="bus-logo">🚌</div>
+          <div class="bus-meta">
+            <span class="bus-name">Kumho Samco</span>
+            <span class="bus-type-badge">Ghế ngồi</span>
+          </div>
+          <div class="bus-rating">
+            <span class="star">★</span> 4.4 · 329 đánh giá
+          </div>
+        </div>
+        <div class="trip-times">
+          <div class="time-point">
+            <div class="time-big">06:00</div>
+            <div class="time-city">Hà Nội</div>
+          </div>
+          <div class="trip-line">
+            <div class="duration-badge">⏱ 16 giờ 00 phút</div>
+            <div class="trip-line-bar"></div>
+          </div>
+          <div class="time-point">
+            <div class="time-big">22:00</div>
+            <div class="time-city">TP. HCM</div>
+          </div>
+        </div>
+        <div class="trip-cta">
+          <div class="trip-price">
+            <div class="price-main">250.000đ</div>
+            <div class="price-unit">/ người</div>
+          </div>
+          <div class="seat-left ok">✓ Còn nhiều chỗ</div>
+          <button class="btn-book">Đặt vé</button>
+        </div>
+      </div>
+      <div class="trip-card-bottom">
+        <div class="amenity"><span class="amenity-icon">❄️</span> Điều hòa</div>
+        <div class="amenity"><span class="amenity-icon">📶</span> WiFi</div>
+        <div class="amenity"><span class="amenity-icon">🔌</span> Sạc USB</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+</body>
+</html>
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+      const origin = localStorage.getItem('search_origin');
+      const dest = localStorage.getItem('search_dest');
+      
+      if (origin && dest) {
+        // Tạo máy quét TreeWalker để đi qua tất cả các chữ (text) trên trang web
+        const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null, false);
+        let node;
+        
+        while ((node = walker.nextNode())) {
+          // Thay thế bất kỳ chữ "Hà Nội" nào tìm thấy thành Nơi đi
+          if (node.nodeValue.includes('Hà Nội')) {
+            node.nodeValue = node.nodeValue.replace('Hà Nội', origin);
+          }
+          
+          // Thay thế bất kỳ chữ "TP. Hồ Chí Minh" (hoặc TP. HCM) nào thành Nơi đến
+          if (node.nodeValue.includes('TP. Hồ Chí Minh')) {
+            node.nodeValue = node.nodeValue.replace('TP. Hồ Chí Minh', dest);
+          }
+          if (node.nodeValue.includes('TP. HCM')) {
+            node.nodeValue = node.nodeValue.replace('TP. HCM', dest);
+          }
+        }
+      }
+    });
+  </script>

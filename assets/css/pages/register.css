@@ -1,0 +1,154 @@
+/* ============================================
+   style_login.css — dùng chung cho login & register
+   ============================================ */
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Be Vietnam Pro', sans-serif; background: #f3f4f6; min-height: 100vh; display: flex; flex-direction: column; }
+
+/* HEADER */
+header { background: #1d4ed8; padding: 0 32px; height: 64px; display: flex; align-items: center; }
+.logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+.logo-icon { background: #facc15; color: #1d4ed8; font-family: 'Lexend', sans-serif; font-weight: 800; font-size: 15px; width: 40px; height: 40px; border-radius: 10px; display: flex; align-items: center; justify-content: center; }
+.logo-text { font-family: 'Lexend', sans-serif; font-weight: 700; font-size: 22px; color: white; }
+.logo-text span { color: #facc15; }
+
+/* MAIN & CARD */
+main { flex: 1; display: flex; align-items: flex-start; justify-content: center; padding: 40px 16px 60px; }
+.card { background: white; border-radius: 20px; box-shadow: 0 4px 24px rgba(0,0,0,.10); padding: 40px; width: 100%; max-width: 480px; }
+.card-title { font-family: 'Lexend', sans-serif; font-size: 26px; font-weight: 700; color: #111827; margin-bottom: 6px; }
+.card-subtitle { font-size: 14px; color: #6b7280; margin-bottom: 28px; line-height: 1.5; }
+
+/* STEP BAR */
+.step-bar { display: flex; align-items: center; justify-content: center; margin-bottom: 32px; }
+.step-wrap { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.step-wrap span { font-size: 11px; color: #9ca3af; white-space: nowrap; font-weight: 500; }
+.step-wrap .active-label { color: #1d4ed8; font-weight: 600; }
+.step { width: 34px; height: 34px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; font-family: 'Lexend', sans-serif; transition: all .35s; }
+.step.active   { background: #1d4ed8; color: #fff; box-shadow: 0 0 0 4px rgba(29,78,216,.18); }
+.step.done     { background: #22c55e; color: #fff; }
+.step.inactive { background: #e5e7eb; color: #9ca3af; }
+.step-line { width: 56px; height: 2px; background: #e5e7eb; border-radius: 2px; margin: 0 6px 22px; transition: background .35s; }
+.step-line.done { background: #22c55e; }
+
+/* FORM */
+.form-group { margin-bottom: 18px; }
+.form-group label { display: block; font-size: 13px; font-weight: 600; color: #374151; margin-bottom: 7px; }
+.form-group input[type=text],
+.form-group input[type=email],
+.form-group input[type=tel],
+.form-group input[type=password] { width: 100%; padding: 12px 14px; border: 1.5px solid #e5e7eb; border-radius: 10px; font-size: 15px; font-family: 'Be Vietnam Pro', sans-serif; color: #111827; outline: none; transition: border .2s, box-shadow .2s; background: #fafafa; }
+.form-group input:focus { border-color: #1d4ed8; box-shadow: 0 0 0 3px rgba(29,78,216,.12); background: white; }
+.form-group input.error { border-color: #ef4444; box-shadow: 0 0 0 3px rgba(239,68,68,.10); }
+.error-msg { font-size: 12px; color: #ef4444; margin-top: 5px; display: none; }
+.name-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+
+/* PHONE ROW */
+.phone-row { display: flex; border: 1.5px solid #e5e7eb; border-radius: 10px; overflow: hidden; background: #fafafa; transition: border .2s, box-shadow .2s; }
+.phone-row:focus-within { border-color: #1d4ed8; box-shadow: 0 0 0 3px rgba(29,78,216,.12); }
+.phone-prefix { padding: 12px 14px; background: #f3f4f6; color: #374151; font-weight: 600; font-size: 14px; border-right: 1.5px solid #e5e7eb; display: flex; align-items: center; }
+.phone-row input { border: none !important; box-shadow: none !important; border-radius: 0 !important; background: transparent !important; flex: 1; padding: 12px 14px; font-size: 15px; font-family: 'Be Vietnam Pro', sans-serif; outline: none; }
+
+/* PASSWORD */
+.pwd-wrap { position: relative; }
+.pwd-wrap input { padding-right: 44px !important; }
+.eye-btn { background: none; border: none; cursor: pointer; position: absolute; right: 12px; top: 50%; transform: translateY(-50%); font-size: 18px; padding: 0; color: #9ca3af; }
+.eye-btn:hover { color: #1d4ed8; }
+
+/* STRENGTH BAR */
+.strength-bar { height: 4px; border-radius: 2px; background: #e5e7eb; margin-top: 8px; overflow: hidden; }
+.strength-fill { height: 100%; border-radius: 2px; width: 0%; transition: width .3s, background .3s; }
+.strength-label { font-size: 11px; color: #9ca3af; margin-top: 4px; }
+
+/* TERMS */
+.terms-row { display: flex; align-items: flex-start; gap: 10px; font-size: 13px; color: #6b7280; line-height: 1.5; margin-bottom: 20px; }
+.terms-row input[type=checkbox] { margin-top: 2px; accent-color: #1d4ed8; width: 16px; height: 16px; flex-shrink: 0; cursor: pointer; }
+.terms-row a { color: #1d4ed8; text-decoration: none; font-weight: 500; }
+.terms-row a:hover { text-decoration: underline; }
+
+/* BUTTONS */
+.btn-primary { width: 100%; padding: 14px; background: #1d4ed8; color: white; border: none; border-radius: 12px; font-size: 16px; font-weight: 700; font-family: 'Lexend', sans-serif; cursor: pointer; transition: background .2s, transform .1s; margin-bottom: 12px; }
+.btn-primary:hover { background: #1e40af; }
+.btn-primary:active { transform: scale(.98); }
+.btn-back { width: 100%; padding: 13px; background: white; color: #374151; border: 1.5px solid #e5e7eb; border-radius: 12px; font-size: 15px; font-weight: 600; font-family: 'Be Vietnam Pro', sans-serif; cursor: pointer; transition: border .2s, color .2s; }
+.btn-back:hover { border-color: #1d4ed8; color: #1d4ed8; }
+.btn-google { width: 100%; padding: 13px; background: white; color: #374151; border: 1.5px solid #e5e7eb; border-radius: 12px; font-size: 15px; font-weight: 500; font-family: 'Be Vietnam Pro', sans-serif; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 10px; transition: border .2s; margin-bottom: 20px; }
+.btn-google:hover { border-color: #1d4ed8; }
+.btn-home { width: 100%; padding: 14px; background: #1d4ed8; color: white; border: none; border-radius: 12px; font-size: 16px; font-weight: 700; font-family: 'Lexend', sans-serif; cursor: pointer; transition: background .2s; margin-top: 4px; }
+.btn-home:hover { background: #1e40af; }
+
+/* DIVIDER */
+.divider { text-align: center; color: #9ca3af; font-size: 13px; margin: 16px 0; position: relative; }
+.divider::before, .divider::after { content: ''; position: absolute; top: 50%; width: 42%; height: 1px; background: #e5e7eb; }
+.divider::before { left: 0; }
+.divider::after  { right: 0; }
+
+/* SIGNIN ROW */
+.signin-row { text-align: center; font-size: 14px; color: #6b7280; }
+.signin-row a { color: #1d4ed8; font-weight: 600; text-decoration: none; }
+.signin-row a:hover { text-decoration: underline; }
+
+/* FORGOT */
+.forgot { display: block; text-align: right; font-size: 13px; color: #1d4ed8; text-decoration: none; margin-top: 6px; font-weight: 500; }
+.forgot:hover { text-decoration: underline; }
+
+/* SUCCESS SCREEN - Đã sửa lỗi lệch và tối ưu */
+.success-screen { 
+  display: flex;             /* Thêm dòng này để kích hoạt căn giữa cho cả khối */
+  flex-direction: column; 
+  align-items: center; 
+  text-align: center; 
+  gap: 20px;                 /* Tăng khoảng cách giữa các thành phần */
+  padding: 40px 0;           /* Tăng padding để cân đối khi không còn voucher */
+}
+
+.success-icon { 
+  width: 80px; 
+  height: 80px; 
+  background: linear-gradient(135deg, #22c55e, #16a34a); 
+  border-radius: 50%; 
+  font-size: 40px; 
+  color: white; 
+  
+  /* --- Cố định căn giữa dấu tích --- */
+  display: flex !important;  
+  align-items: center !important;  
+  justify-content: center !important; 
+  
+  line-height: 0;            /* Khử dòng để tránh bị đẩy xuống */
+  margin-bottom: 10px;
+  animation: popIn .5s cubic-bezier(.36,.07,.19,.97) both; 
+}
+
+@keyframes popIn { 
+  0% { transform: scale(0); opacity: 0; } 
+  70% { transform: scale(1.15); } 
+  100% { transform: scale(1); opacity: 1; } 
+}
+
+.success-title { 
+  font-family: 'Lexend', sans-serif; 
+  font-size: 24px; 
+  font-weight: 700; 
+  color: #111827; 
+}
+
+.success-desc { 
+  font-size: 15px; 
+  color: #6b7280; 
+  line-height: 1.6; 
+  max-width: 300px;         /* Giới hạn độ rộng để chữ xuống hàng đẹp hơn */
+}
+
+/* Xóa các đoạn CSS liên quan đến .voucher-box cũ để file sạch hơn */
+/* RESPONSIVE */
+@media (max-width: 520px) {
+  .card { padding: 28px 20px 24px; }
+  .name-row { grid-template-columns: 1fr; gap: 0; }
+}
+.success-screen {
+    padding: 40px 0; /* Tăng khoảng cách đệm cho đẹp */
+}
+
+.success-desc {
+    margin-bottom: 24px; /* Tạo khoảng cách với nút bấm */
+}

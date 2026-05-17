@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VéXe - Đặt Vé Xe Nhanh Chóng</title>
+  <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700;800&family=Be+Vietnam+Pro:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/global.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <div class="topbar-inner">
+    <div class="topbar-left">
+      <div class="topbar-commitment"><span>✓</span> Chắc chắn có chỗ</div>
+      <div class="topbar-commitment"><span>✓</span> Giá tốt nhất</div>
+      <div class="topbar-commitment"><span>✓</span> Đặt vé 2 phút</div>
+    </div>
+    <div class="topbar-right">
+      <div class="topbar-hotline">📞 0983879606 </div>
+      <div class="topbar-auth">
+        <button class="btn-topbar" onclick="window.location.href='login.html'">Đăng nhập</button>
+        <button class="btn-topbar filled" onclick="window.location.href='register.html'">Đăng ký</button>
+      </div>
+      <div class="lang-select">🌐 VI ▾</div>
+    </div>
+  </div>
+</div>
+
+<!-- HEADER -->
+<header>
+  <div class="header-inner">
+    <a href="#" class="logo">
+      <div class="logo-icon">VX</div>
+      <div class="logo-text">Vé<span>Xe</span></div>
+    </a>
+    <nav class="nav">
+      <a href="#" class="active">Trang chủ</a>
+      <a href="about.html">Giới thiệu</a>
+      <a href="history.html">Tra cứu vé</a>
+      <div class="nav-search-wrap">
+  <input type="text" placeholder="Tìm tuyến đường, nhà xe...">
+  <button class="nav-search-btn">⌕</button>
+</div>
+</nav>
+  </div>
+</header>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-deco">🚌</div>
+
+  <div class="hero-inner">
+    <h1 class="hero-headline">Đặt Vé Dễ Dàng<br><em>Giá Luôn Tốt Nhất</em></h1>
+    <p class="hero-sub">Hơn 500 tuyến đường • 300+ nhà xe uy tín • Đặt vé trong 2 phút</p>
+
+    <div class="search-box">
+ 
+      <!-- TABS -->
+      <div class="search-tabs">
+        <button class="tab active" data-tab="bus" onclick="setTab(this)">
+          <span class="tab-icon">🚌</span> Xe khách
+        </button>
+        <button class="tab" data-tab="flight" onclick="setTab(this)">
+          <span class="tab-icon">✈️</span> Máy bay
+        
+        </button>
+        <button class="tab" data-tab="train" onclick="setTab(this)">
+          <span class="tab-icon">🚂</span> Tàu hỏa
+         
+        </button>
+      </div>
+ 
+      <!-- PANEL: XE KHÁCH -->
+      <div class="form-panel active" id="panel-bus">
+        <div class="search-form">
+          <div class="trip-type">
+            <label class="radio-opt"><input type="radio" name="trip-bus" value="one" checked onchange="handleTripType('bus',this)"> Một chiều</label>
+            <label class="radio-opt"><input type="radio" name="trip-bus" value="round" onchange="handleTripType('bus',this)"> Khứ hồi</label>
+          </div>
+          <div class="search-fields">
+            <div class="field-wrap">
+              <div class="field-label">📍 Điểm đi</div>
+              <input class="field-input" type="text" id="bus-origin" placeholder="Hà Nội" value="Hà Nội">
+            </div>
+            <button class="swap-btn" onclick="swapLocations('bus')" title="Đổi chiều">⇄</button>
+            <div class="field-wrap">
+              <div class="field-label">📍 Điểm đến</div>
+              <input class="field-input" type="text" id="bus-dest" placeholder="TP. Hồ Chí Minh">
+            </div>
+            <div class="field-wrap">
+              <div class="field-label">📅 Ngày đi</div>
+              <input class="field-input" type="date" id="bus-depart" onchange="updateReturnMin('bus')">
+            </div>
+            <div class="field-wrap" id="bus-return-wrap" style="opacity:0.38;transition:opacity 0.2s;">
+              <div class="field-label">📅 Ngày về</div>
+              <input class="field-input" type="date" id="bus-return" disabled>
+            </div>
+            <button class="search-btn" onclick="doSearch('bus')">🔍 Tìm vé</button>
+          </div>
+        </div>
+      </div>
+ 
+      <!-- PANEL: MÁY BAY -->
+      <div class="form-panel" id="panel-flight">
+        <div class="search-form">
+          <div class="trip-type">
+            <label class="radio-opt"><input type="radio" name="trip-flight" value="one" checked onchange="handleTripType('flight',this)"> Một chiều</label>
+            <label class="radio-opt"><input type="radio" name="trip-flight" value="round" onchange="handleTripType('flight',this)"> Khứ hồi</label>
+          </div>
+          <div class="search-fields">
+            <div class="field-wrap">
+              <div class="field-label">📍 Nơi xuất phát</div>
+              <input class="field-input" type="text" id="flight-origin" placeholder="Hà Nội">
+            </div>
+            <button class="swap-btn" onclick="swapLocations('flight')" title="Đổi chiều">⇄</button>
+            <div class="field-wrap">
+              <div class="field-label">📍 Nơi đến</div>
+              <input class="field-input" type="text" id="flight-dest" placeholder="TP. Hồ Chí Minh (SGN)">
+            </div>
+            <div class="field-wrap">
+              <div class="field-label">📅 Ngày đi</div>
+              <input class="field-input" type="date" id="flight-depart" onchange="updateReturnMin('flight')">
+            </div>
+            <div class="field-wrap" id="flight-return-wrap" style="opacity:0.38;transition:opacity 0.2s;">
+              <div class="field-label">📅 Ngày về</div>
+              <input class="field-input" type="date" id="flight-return" disabled>
+            </div>
+            <button class="search-btn" onclick="doSearch('flight')">🔍 Tìm vé</button>
+          </div>
+        </div>
+        <!-- Bottom row: hành khách + hạng ghế -->
+        <div class="bottom-row">
+          <div class="wrap-rel">
+            <button class="bottom-btn" onclick="togglePopup('pax-flight')">
+              👥 <span id="flight-pax-label">1 Hành khách</span> ▾
+            </button>
+            <div class="dropdown-popup" id="pax-flight">
+              <div class="popup-row">
+                <div><div class="popup-label">Người lớn</div><div class="popup-sub">Từ 12 tuổi</div></div>
+                <div class="popup-counter">
+                  <button class="pop-btn" onclick="changePax('flight','adult',-1)" id="flight-adult-minus" disabled>−</button>
+                  <span class="pop-val" id="flight-adult-val">1</span>
+                  <button class="pop-btn" onclick="changePax('flight','adult',1)">+</button>
+                </div>
+              </div>
+              <div class="popup-row">
+                <div><div class="popup-label">Trẻ em</div><div class="popup-sub">2 – 11 tuổi</div></div>
+                <div class="popup-counter">
+                  <button class="pop-btn" onclick="changePax('flight','child',-1)" id="flight-child-minus" disabled>−</button>
+                  <span class="pop-val" id="flight-child-val">0</span>
+                  <button class="pop-btn" onclick="changePax('flight','child',1)">+</button>
+                </div>
+              </div>
+              <div class="popup-row">
+                <div><div class="popup-label">Em bé</div><div class="popup-sub">Dưới 2 tuổi</div></div>
+                <div class="popup-counter">
+                  <button class="pop-btn" onclick="changePax('flight','infant',-1)" id="flight-infant-minus" disabled>−</button>
+                  <span class="pop-val" id="flight-infant-val">0</span>
+                  <button class="pop-btn" onclick="changePax('flight','infant',1)">+</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="seat-wrap">
+            <span class="seat-label">💺</span>
+            <select class="seat-select" id="flight-seat-class">
+              <option value="eco">Phổ thông</option>
+              <option value="eco+">Phổ thông đặc biệt</option>
+              <option value="business">Thương gia</option>
+              <option value="first">Hạng nhất</option>
+            </select>
+          </div>
+        </div>
+      </div>
+ 
+      <!-- PANEL: TÀU HỎA -->
+      <div class="form-panel" id="panel-train">
+        <div class="search-form">
+          <div class="trip-type">
+            <label class="radio-opt"><input type="radio" name="trip-train" value="one" checked onchange="handleTripType('train',this)"> Một chiều</label>
+            <label class="radio-opt"><input type="radio" name="trip-train" value="round" onchange="handleTripType('train',this)"> Khứ hồi</label>
+          </div>
+          <div class="search-fields">
+            <div class="field-wrap">
+              <div class="field-label">📍 Nơi xuất phát</div>
+              <input class="field-input" type="text" id="train-origin" placeholder="Hà Nội">
+            </div>
+            <button class="swap-btn" onclick="swapLocations('train')" title="Đổi chiều">⇄</button>
+            <div class="field-wrap">
+              <div class="field-label">📍 Nơi đến</div>
+              <input class="field-input" type="text" id="train-dest" placeholder="TP. Hồ Chí Minh">
+            </div>
+            <div class="field-wrap">
+              <div class="field-label">📅 Ngày đi</div>
+              <input class="field-input" type="date" id="train-depart" onchange="updateReturnMin('train')">
+            </div>
+            <div class="field-wrap" id="train-return-wrap" style="opacity:0.38;transition:opacity 0.2s;">
+              <div class="field-label">📅 Ngày về</div>
+              <input class="field-input" type="date" id="train-return" disabled>
+            </div>
+            <button class="search-btn" onclick="doSearch('train')">🔍 Tìm vé</button>
+          </div>
+        </div>
+        <!-- Bottom row: loại hành khách -->
+        <div class="bottom-row">
+          <div class="wrap-rel">
+            <button class="bottom-btn" onclick="togglePopup('pax-train')">
+              👥 <span id="train-pax-label">1 Hành khách</span> ▾
+            </button>
+            <div class="dropdown-popup" id="pax-train">
+              <div class="popup-row">
+                <div><div class="popup-label">Người lớn</div><div class="popup-sub">Trên 10 tuổi</div></div>
+                <div class="popup-counter">
+                  <button class="pop-btn" onclick="changePax('train','adult',-1)" id="train-adult-minus" disabled>−</button>
+                  <span class="pop-val" id="train-adult-val">1</span>
+                  <button class="pop-btn" onclick="changePax('train','adult',1)">+</button>
+                </div>
+              </div>
+              <div class="popup-row">
+                <div><div class="popup-label">Trẻ em <span class="pax-discount">-25%</span></div><div class="popup-sub">5 – 10 tuổi</div></div>
+                <div class="popup-counter">
+                  <button class="pop-btn" onclick="changePax('train','child',-1)" id="train-child-minus" disabled>−</button>
+                  <span class="pop-val" id="train-child-val">0</span>
+                  <button class="pop-btn" onclick="changePax('train','child',1)">+</button>
+                </div>
+              </div>
+              <div class="popup-row">
+                <div><div class="popup-label">Người cao tuổi <span class="pax-discount green">-15%</span></div><div class="popup-sub">Trên 60 tuổi</div></div>
+                <div class="popup-counter">
+                  <button class="pop-btn" onclick="changePax('train','senior',-1)" id="train-senior-minus" disabled>−</button>
+                  <span class="pop-val" id="train-senior-val">0</span>
+                  <button class="pop-btn" onclick="changePax('train','senior',1)">+</button>
+                </div>
+              </div>
+              <div class="popup-row">
+                <div><div class="popup-label">Sinh viên <span class="pax-discount blue">-10%</span></div><div class="popup-sub">Có thẻ sinh viên</div></div>
+                <div class="popup-counter">
+                  <button class="pop-btn" onclick="changePax('train','student',-1)" id="train-student-minus" disabled>−</button>
+                  <span class="pop-val" id="train-student-val">0</span>
+                  <button class="pop-btn" onclick="changePax('train','student',1)">+</button>
+                </div>
+              </div>
+              <div class="popup-row">
+                <div><div class="popup-label">ĐVCĐ <span class="pax-discount purple">-5%</span></div><div class="popup-sub">Đối tượng chính sách</div></div>
+                <div class="popup-counter">
+                  <button class="pop-btn" onclick="changePax('train','policy',-1)" id="train-policy-minus" disabled>−</button>
+                  <span class="pop-val" id="train-policy-val">0</span>
+                  <button class="pop-btn" onclick="changePax('train','policy',1)">+</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- summary hiển thị từng loại -->
+          <div class="pax-summary" id="train-pax-summary">
+            <span class="pax-tag">👤 1 Người lớn</span>
+          </div>
+        </div>
+      </div>
+ 
+    </div>
+  </div>
+</div>
+
+<section class="popular-routes-section">
+    <div class="container">
+        <div class="routes-top">
+            <h2 class="section-title">Tuyến đường phổ biến</h2>
+        </div>
+
+        <div class="carousel-wrapper">
+        <button class="arrow-btn prev" onclick="movePage(-1)">&#10094;</button>
+        <div class="carousel-viewport">
+            <div class="carousel-track" id="routeTrack">
+                <div class="route-card">
+                    <img src="https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=600" alt="Vũng Tàu">
+                    <div class="card-overlay">
+                        <div class="card-content">
+                            <h3>Sài Gòn → Vũng Tàu</h3>
+                            <div class="price-wrap">
+                                <span class="price-new">Từ 170.000đ</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="route-card">
+                    <img src="https://images.unsplash.com/photo-1559592413-7cec4d0cae2b?w=600" alt="Nha Trang">
+                    <div class="card-overlay">
+                        <div class="card-content">
+                            <h3>Sài Gòn → Nha Trang</h3>
+                            <div class="price-wrap">
+                                <span class="price-old">259.000đ</span>
+                                <span class="price-new">Từ 209.000đ</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="route-card">
+                    <img src="https://images.unsplash.com/photo-1600628421055-4d30de868b8f?w=600" alt="Buôn Ma Thuột">
+                    <div class="card-overlay">
+                        <div class="card-content">
+                            <h3>Sài Gòn → Buôn Ma Thuột</h3>
+                            <div class="price-wrap"><span class="price-new">Từ 280.000đ</span></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="route-card">
+                    <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=600" alt="Phan Thiết">
+                    <div class="card-overlay">
+                        <div class="card-content">
+                            <h3>Sài Gòn → Phan Thiết</h3>
+                            <div class="price-wrap">
+                                <span class="price-old">230.000đ</span>
+                                <span class="price-new">Từ 190.000đ</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="route-card">
+                    <img src="https://images.unsplash.com/photo-1557750255-c76072a7aad1?w=600" alt="Sa Pa">
+                    <div class="card-overlay">
+                        <div class="card-content">
+                            <h3>Hà Nội → Sa Pa</h3>
+                            <div class="price-wrap"><span class="price-new">Từ 250.000đ</span></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="route-card">
+                    <img src="https://images.unsplash.com/photo-1528127269322-539801943592?w=600" alt="Hải Phòng">
+                    <div class="card-overlay">
+                        <div class="card-content">
+                            <h3>Hà Nội → Hải Phòng</h3>
+                            <div class="price-wrap"><span class="price-new">Từ 120.000đ</span></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="route-card">
+                    <img src="https://images.unsplash.com/photo-1573843981267-be1999ff37cd?w=600" alt="Ninh Bình">
+                    <div class="card-overlay">
+                        <div class="card-content">
+                            <h3>Hà Nội → Ninh Bình</h3>
+                            <div class="price-wrap">
+                                <span class="price-old">120.000đ</span>
+                                <span class="price-new">Từ 80.000đ</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="route-card">
+                    <img src="https://images.unsplash.com/photo-1528360983277-13d401cdc186?w=600" alt="Hạ Long">
+                    <div class="card-overlay">
+                        <div class="card-content">
+                            <h3>Hà Nội → Hạ Long</h3>
+                            <div class="price-wrap">
+                                <span class="price-old">220.000đ</span>
+                                <span class="price-new">Từ 180.000đ</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="route-card">
+                    <img src="https://images.unsplash.com/photo-1559592413-7cec4d0cae2b?w=600" alt="Hội An">
+                    <div class="card-overlay">
+                        <div class="card-content">
+                            <h3>Đà Nẵng → Hội An</h3>
+                            <div class="price-wrap"><span class="price-new">Từ 60.000đ</span></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="route-card">
+                    <img src="https://images.unsplash.com/photo-1573843981267-be1999ff37cd?w=600" alt="Huế">
+                    <div class="card-overlay">
+                        <div class="card-content">
+                            <h3>Đà Nẵng → Huế</h3>
+                            <div class="price-wrap">
+                                <span class="price-old">130.000đ</span>
+                                <span class="price-new">Từ 90.000đ</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="route-card">
+                    <img src="https://images.unsplash.com/photo-1600628421055-4d30de868b8f?w=600" alt="Đà Lạt">
+                    <div class="card-overlay">
+                        <div class="card-content">
+                            <h3>Sài Gòn → Đà Lạt</h3>
+                            <div class="price-wrap">
+                                <span class="price-old">450.000đ</span>
+                                <span class="price-new">Từ 200.000đ</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="route-card">
+                    <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=600" alt="Cần Thơ">
+                    <div class="card-overlay">
+                        <div class="card-content">
+                            <h3>Sài Gòn → Cần Thơ</h3>
+                            <div class="price-wrap"><span class="price-new">Từ 150.000đ</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <button class="arrow-btn next" onclick="movePage(1)">&#10095;</button>
+        </div>
+
+        <div class="carousel-dots" id="carouselDots"></div>
+    </div>
+</section>
+
+<!-- PROMO BANNERS -->
+<section class="promo-section">
+  <div class="section-inner">
+    <div class="section-header">
+      <div>
+        <div class="section-title">Ưu đãi <em>đặc biệt</em></div>
+        <div class="section-subtitle">Không nên bỏ lỡ</div>
+      </div>
+    </div>
+    <div class="promo-cards">
+      <div class="promo-card navy fade-up">
+        <div class="promo-deco">🚌</div>
+        <div class="promo-icon">🎫</div>
+        <div>
+          <div class="promo-title">Thành viên Mới<br>Giảm 50K</div>
+          <div class="promo-desc">Đăng ký tài khoản và nhận ngay voucher 50.000đ cho lần đặt đầu tiên.</div>
+          <button class="promo-btn">Nhận ngay</button>
+        </div>
+      </div>
+      <div class="promo-card gold fade-up">
+        <div class="promo-deco">⭐</div>
+        <div class="promo-icon">👑</div>
+        <div>
+          <div class="promo-title">VéXe Premium<br>Ưu tiên tất cả</div>
+          <div class="promo-desc">Tích điểm, nâng hạng, ưu tiên hỗ trợ và giảm giá mỗi chuyến đi.</div>
+          <button class="promo-btn">Khám phá</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PARTNERS -->
+<section class="partners">
+  <div class="section-inner">
+    <div class="section-header">
+      <div>
+        <div class="section-title">Đối tác <em>nhà xe</em></div>
+        <div class="section-subtitle">Được kiểm duyệt & chứng nhận chất lượng</div>
+      </div>
+      <a href="#" class="see-all">Tất cả nhà xe →</a>
+    </div>
+    <div class="partners-strip">
+      <div class="partner-logo">Phương Trang</div>
+      <div class="partner-logo">Thành Bưởi</div>
+      <div class="partner-logo">Kumho Samco</div>
+      <div class="partner-logo">Hoàng Long</div>
+      <div class="partner-logo">Hà Sơn Hải Vân</div>
+      <div class="partner-logo">The Sinh Tourist</div>
+      <div class="partner-logo">Văn Minh</div>
+      <div class="partner-logo">Thiên Hương</div>
+      <div class="partner-logo">Sao Việt</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <span class="logo-text" style="font-family:'Lexend',sans-serif;font-weight:700;color:white;">
+          Vé<span style="color:var(--gold)">Xe</span>
+        </span>
+        <p class="footer-desc">Nền tảng đặt vé xe, máy bay, tàu hỏa hàng đầu Việt Nam. Nhanh chóng, tiện lợi, giá tốt nhất.</p>
+        <div class="social-links">
+          <a href="#" class="social-link">📘</a>
+          <a href="#" class="social-link">📷</a>
+          <a href="#" class="social-link">▶️</a>
+          <a href="#" class="social-link">🐦</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Dịch vụ</div>
+        <ul class="footer-links">
+          <li><a href="#">Đặt vé xe khách</a></li>
+          <li><a href="#">Đặt vé máy bay</a></li>
+          <li><a href="#">Đặt vé tàu hỏa</a></li>
+          <li><a href="#">Thuê xe du lịch</a></li>
+          <li><a href="#">Tour du lịch</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Hỗ trợ</div>
+        <ul class="footer-links">
+          <li><a href="#">Tra cứu vé</a></li>
+          <li><a href="#">Đổi / hoàn vé</a></li>
+          <li><a href="#">Câu hỏi thường gặp</a></li>
+          <li><a href="#">Liên hệ hỗ trợ</a></li>
+          <li><a href="#">Hotline: 1900 6067</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Công ty</div>
+        <ul class="footer-links">
+          <li><a href="#">Về VéXe</a></li>
+          <li><a href="#">Tin tức</a></li>
+          <li><a href="#">Tuyển dụng</a></li>
+          <li><a href="#">Chính sách bảo mật</a></li>
+          <li><a href="#">Điều khoản sử dụng</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2024 VéXe. Bảo lưu mọi quyền.</span>
+      <div class="payment-icons">
+        <span class="payment-badge">VISA</span>
+        <span class="payment-badge">MasterCard</span>
+        <span class="payment-badge">MoMo</span>
+        <span class="payment-badge">ZaloPay</span>
+        <span class="payment-badge">VNPay</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/pages/home.js"></script>
+</body>
+</html>

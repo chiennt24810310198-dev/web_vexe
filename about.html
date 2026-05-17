@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Giới thiệu - VéXe</title>
+  <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700;800&family=Be+Vietnam+Pro:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/global.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/pages/about.css">
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <div class="topbar-inner">
+    <div class="topbar-left">
+      <div class="topbar-commitment"><span>✓</span> Chắc chắn có chỗ</div>
+      <div class="topbar-commitment"><span>✓</span> Giá tốt nhất</div>
+      <div class="topbar-commitment"><span>✓</span> Đặt vé 2 phút</div>
+    </div>
+    <div class="topbar-right">
+      <div class="topbar-hotline">📞 1900 6067</div>
+      <div class="topbar-auth">
+        <button class="btn-topbar" onclick="window.location.href='login.html'">Đăng nhập</button>
+        <button class="btn-topbar filled" onclick="window.location.href='register.html'">Đăng ký</button>
+      </div>
+      <div class="lang-select">🌐 VI ▾</div>
+    </div>
+  </div>
+</div>
+
+<!-- HEADER -->
+<header>
+  <div class="header-inner">
+    <a href="index.html" class="logo">
+      <div class="logo-icon">VX</div>
+      <div class="logo-text">Vé<span>Xe</span></div>
+    </a>
+    <nav class="nav">
+      <a href="index.html">Trang chủ</a>
+      <a href="about.html" class="active">Giới thiệu</a>
+      <a href="history.html">Tra cứu vé</a>
+      <div class="nav-search-wrap">
+        <input type="text" placeholder="Tìm tuyến đường, nhà xe...">
+        <button class="nav-search-btn">⌕</button>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<!-- ═══ HERO ═══ -->
+<section class="about-hero">
+  <div class="hero-bg-shapes">
+    <div class="shape shape-1"></div>
+    <div class="shape shape-2"></div>
+    <div class="shape shape-3"></div>
+  </div>
+  <div class="about-hero-inner">
+    <div class="hero-eyebrow">🚌 Về chúng tôi</div>
+    <h1 class="about-hero-title">
+      Kết nối triệu hành trình<br>
+      <em>Trên khắp Việt Nam</em>
+    </h1>
+    <p class="about-hero-desc">
+      VéXe ra đời từ một sứ mệnh đơn giản — làm cho việc di chuyển liên tỉnh trở nên dễ dàng, minh bạch và đáng tin cậy hơn cho mọi người Việt.
+    </p>
+    <div class="hero-cta-row">
+      <a href="index.html" class="btn-hero-primary">Đặt vé ngay →</a>
+      <a href="#our-story" class="btn-hero-outline">Câu chuyện của chúng tôi ↓</a>
+    </div>
+  </div>
+  <div class="about-hero-visual">
+    <div class="visual-card vc1">
+      <div class="vc-icon">🚌</div>
+      <div class="vc-label">500+ tuyến đường</div>
+    </div>
+    <div class="visual-card vc2">
+      <div class="vc-icon">⭐</div>
+      <div class="vc-label">4.8 / 5 đánh giá</div>
+    </div>
+    <div class="visual-card vc3">
+      <div class="vc-icon">🎫</div>
+      <div class="vc-label">2M+ vé đã bán</div>
+    </div>
+    <div class="visual-map">
+      <div class="map-dot d1" title="Hà Nội"><span>HN</span></div>
+      <div class="map-dot d2" title="Đà Nẵng"><span>ĐN</span></div>
+      <div class="map-dot d3" title="TP.HCM"><span>HCM</span></div>
+      <div class="map-line ml1"></div>
+      <div class="map-line ml2"></div>
+      <svg class="map-svg" viewBox="0 0 200 420" xmlns="http://www.w3.org/2000/svg">
+        <path d="M100,30 C110,80 90,120 105,160 C120,200 95,240 110,300 C120,340 105,370 100,390"
+              stroke="rgba(255,197,0,0.35)" stroke-width="2" fill="none" stroke-dasharray="6,4"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ STATS ═══ -->
+<section class="stats-section">
+  <div class="stats-inner">
+    <div class="stat-item" data-count="2000000" data-suffix="+" data-label="Vé đã bán">
+      <div class="stat-number" id="s1">2.000.000+</div>
+      <div class="stat-desc">Vé đã bán thành công</div>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="stat-item" data-count="300" data-suffix="+" data-label="Nhà xe">
+      <div class="stat-number" id="s2">300+</div>
+      <div class="stat-desc">Đối tác nhà xe uy tín</div>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="stat-item" data-count="500" data-suffix="+" data-label="Tuyến đường">
+      <div class="stat-number" id="s3">500+</div>
+      <div class="stat-desc">Tuyến đường toàn quốc</div>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="stat-item" data-count="63" data-suffix="" data-label="Tỉnh thành">
+      <div class="stat-number" id="s4">63</div>
+      <div class="stat-desc">Tỉnh, thành phố phủ sóng</div>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="stat-item" data-count="98" data-suffix="%" data-label="Hài lòng">
+      <div class="stat-number" id="s5">98%</div>
+      <div class="stat-desc">Khách hàng hài lòng</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ OUR STORY ═══ -->
+<section class="story-section" id="our-story">
+  <div class="section-inner">
+    <div class="story-grid">
+      <div class="story-left">
+        <div class="story-badge">📖 Câu chuyện của chúng tôi</div>
+        <h2 class="story-title">Từ một bến xe<br><em>đến nền tảng số</em></h2>
+        <p class="story-body">
+          Năm 2025, những người sáng lập VéXe đã trải qua những giờ xếp hàng mua vé tại bến xe Miền Đông trong cái nắng tháng 4. Họ nhận ra: trong thời đại smartphone, tại sao việc mua một chiếc vé xe lại còn phức tạp đến vậy?
+        </p>
+        <p class="story-body">
+          VéXe ra đời từ câu hỏi đó — với tham vọng số hóa toàn bộ hệ thống đặt vé liên tỉnh tại Việt Nam, mang lại sự tiện lợi, minh bạch về giá cả và trải nghiệm người dùng hiện đại nhất.
+        </p>
+        <p class="story-body">
+          Hôm nay, VéXe phục vụ hơn <strong>2 triệu chuyến đi</strong> mỗi năm, kết nối hành khách với hơn 300 nhà xe uy tín trên khắp 63 tỉnh thành Việt Nam.
+        </p>
+      </div>
+      <div class="story-right">
+        <div class="timeline">
+          <div class="tl-item fade-up">
+            <div class="tl-year">2026</div>
+            <div class="tl-content">
+              <div class="tl-title">🚀 Thành lập</div>
+              <div class="tl-desc">VéXe ra đời tại TP.HCM với đội ngũ 5 người và 12 tuyến đầu tiên.</div>
+            </div>
+          </div>
+          <div class="tl-item fade-up">
+            <div class="tl-year">2027</div>
+            <div class="tl-content">
+              <div class="tl-title">📱 Ra mắt App</div>
+              <div class="tl-desc">Ứng dụng di động đạt 100.000 lượt tải trong tháng đầu tiên.</div>
+            </div>
+          </div>
+          <div class="tl-item fade-up">
+            <div class="tl-year">2028</div>
+            <div class="tl-content">
+              <div class="tl-title">✈️ Mở rộng dịch vụ</div>
+              <div class="tl-desc">Tích hợp thêm vé máy bay và vé tàu hỏa. Vượt 500.000 vé đã bán.</div>
+            </div>
+          </div>
+          <div class="tl-item fade-up">
+            <div class="tl-year">2029</div>
+            <div class="tl-content">
+              <div class="tl-title">🏆 Top 1 thị trường</div>
+              <div class="tl-desc">Trở thành nền tảng đặt vé xe khách số 1 Việt Nam, phủ 63/63 tỉnh thành.</div>
+            </div>
+          </div>
+          <div class="tl-item fade-up">
+            <div class="tl-year">2030</div>
+            <div class="tl-content">
+              <div class="tl-title">🌟 2 triệu vé</div>
+              <div class="tl-desc">Cột mốc 2 triệu vé bán thành công. Ra mắt chương trình VéXe Premium.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ MISSION & VISION ═══ -->
+<section class="mv-section">
+  <div class="section-inner">
+    <div class="mv-grid">
+      <div class="mv-card mission fade-up">
+        <div class="mv-icon">🎯</div>
+        <div class="mv-tag">Sứ mệnh</div>
+        <h3 class="mv-title">Kết nối mọi hành trình</h3>
+        <p class="mv-desc">Cung cấp nền tảng đặt vé xe tiện lợi, minh bạch và đáng tin cậy nhất — giúp mỗi người Việt có thể di chuyển dễ dàng đến bất cứ đâu trên đất nước.</p>
+      </div>
+      <div class="mv-card vision fade-up">
+        <div class="mv-icon">🔭</div>
+        <div class="mv-tag">Tầm nhìn</div>
+        <h3 class="mv-title">Hệ sinh thái di chuyển số 1</h3>
+        <p class="mv-desc">Trở thành nền tảng di chuyển toàn diện hàng đầu Đông Nam Á vào năm 2028, tích hợp xe khách, máy bay, tàu hoả và thuê xe trong một ứng dụng duy nhất.</p>
+      </div>
+      <div class="mv-card values fade-up">
+        <div class="mv-icon">💎</div>
+        <div class="mv-tag">Giá trị cốt lõi</div>
+        <h3 class="mv-title">Tin cậy trên hết</h3>
+        <p class="mv-desc">Mọi quyết định đều đặt khách hàng làm trung tâm. Chúng tôi cam kết minh bạch giá cả, đảm bảo chỗ ngồi và hỗ trợ 24/7 không điều kiện.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ VALUES DETAIL ═══ -->
+<section class="values-detail-section">
+  <div class="section-inner">
+    <div class="section-header">
+      <div>
+        <div class="section-title">Vì sao chọn <em>VéXe?</em></div>
+        <div class="section-subtitle">Những điều tạo nên sự khác biệt của chúng tôi</div>
+      </div>
+    </div>
+    <div class="vd-grid">
+      <div class="vd-item fade-up">
+        <div class="vd-icon-wrap">✅</div>
+        <h4 class="vd-title">Chắc chắn có chỗ</h4>
+        <p class="vd-desc">Hệ thống xác nhận vé real-time, đảm bảo chỗ ngồi ngay khi thanh toán thành công. Không lo hết vé, không lo nhầm chỗ.</p>
+      </div>
+      <div class="vd-item fade-up">
+        <div class="vd-icon-wrap">💰</div>
+        <h4 class="vd-title">Giá tốt nhất thị trường</h4>
+        <p class="vd-desc">Cam kết giá vé không chênh lệch so với mua trực tiếp tại quầy. Thêm vào đó, hàng trăm ưu đãi độc quyền chỉ có trên VéXe.</p>
+      </div>
+      <div class="vd-item fade-up">
+        <div class="vd-icon-wrap">⚡</div>
+        <h4 class="vd-title">Đặt vé trong 2 phút</h4>
+        <p class="vd-desc">Giao diện đơn giản, tối ưu cho cả web lẫn mobile. Từ tìm kiếm đến thanh toán hoàn tất chỉ trong 2 phút.</p>
+      </div>
+      <div class="vd-item fade-up">
+        <div class="vd-icon-wrap">🔒</div>
+        <h4 class="vd-title">Thanh toán bảo mật</h4>
+        <p class="vd-desc">Tích hợp đầy đủ các phương thức thanh toán phổ biến: thẻ ngân hàng, MoMo, ZaloPay, VNPay với mã hoá SSL 256-bit.</p>
+      </div>
+      <div class="vd-item fade-up">
+        <div class="vd-icon-wrap">🎧</div>
+        <h4 class="vd-title">Hỗ trợ 24/7</h4>
+        <p class="vd-desc">Đội ngũ chăm sóc khách hàng luôn trực tuyến 24 giờ, 7 ngày một tuần qua hotline, chat và email.</p>
+      </div>
+      <div class="vd-item fade-up">
+        <div class="vd-icon-wrap">🏆</div>
+        <h4 class="vd-title">Tích điểm & ưu đãi</h4>
+        <p class="vd-desc">Mỗi chuyến đi tích luỹ điểm thưởng, nâng hạng thành viên và nhận ưu đãi độc quyền từ VéXe Premium.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ TEAM ═══ -->
+<section class="team-section">
+  <div class="section-inner">
+    <div class="section-header">
+      <div>
+        <div class="section-title">Đội ngũ <em>sáng lập</em></div>
+        <div class="section-subtitle">Những con người đứng sau VéXe</div>
+      </div>
+    </div>
+    <div class="team-grid">
+      <div class="team-card fade-up">
+        <div class="team-avatar av1">NT</div>
+        <div class="team-info">
+          <div class="team-name">Nguyễn Trung Hiếu</div>
+          <div class="team-role">CEO & Co-founder</div>
+          <p class="team-bio">sinh viên năm 2</p>
+          <div class="team-socials">
+            <a href="#" class="ts-link">💼</a>
+            <a href="#" class="ts-link">🐦</a>
+          </div>
+        </div>
+      </div>
+      <div class="team-card fade-up">
+        <div class="team-avatar av2">LH</div>
+        <div class="team-info">
+          <div class="team-name">Ngô Trung Chiến</div>
+          <div class="team-role">CTO & Co-founder</div>
+          <p class="team-bio">sinh viên năm 2</p>
+          <div class="team-socials">
+            <a href="#" class="ts-link">💼</a>
+            <a href="#" class="ts-link">🐙</a>
+          </div>
+        </div>
+      </div>
+      <div class="team-card fade-up">
+        <div class="team-avatar av3">PD</div>
+        <div class="team-info">
+          <div class="team-name">Dương Ngô Hạnh</div>
+          <div class="team-role">COO & Co-founder</div>
+          <p class="team-bio">sinh viên năm 2</p>
+          <div class="team-socials">
+            <a href="#" class="ts-link">💼</a>
+            <a href="#" class="ts-link">🐦</a>
+          </div>
+        </div>
+      
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ AWARDS ═══ -->
+<section class="awards-section">
+  <div class="section-inner">
+    <div class="section-header" style="justify-content:center; text-align:center; flex-direction:column; align-items:center; gap:8px;">
+      <div class="section-title">Giải thưởng & <em>Công nhận</em></div>
+      <div class="section-subtitle">Những cột mốc chúng tôi tự hào</div>
+    </div>
+    <div class="awards-grid">
+      <div class="award-card fade-up">
+        <div class="award-icon">🥇</div>
+        <div class="award-title">Top 10 Startup Công nghệ</div>
+        <div class="award-org">Techfest Vietnam 2023</div>
+      </div>
+      <div class="award-card fade-up">
+        <div class="award-icon">🏆</div>
+        <div class="award-title">Nền tảng đặt vé #1</div>
+        <div class="award-org">Vietnam Digital Awards 2023</div>
+      </div>
+      <div class="award-card fade-up">
+        <div class="award-icon">⭐</div>
+        <div class="award-title">Dịch vụ xuất sắc</div>
+        <div class="award-org">Sao Khuê 2022 & 2023</div>
+      </div>
+      <div class="award-card fade-up">
+        <div class="award-icon">💡</div>
+        <div class="award-title">Sáng tạo công nghệ</div>
+        <div class="award-org">Forbes Vietnam 30 Under 30</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ PARTNERS ═══ -->
+<section class="partners">
+  <div class="section-inner">
+    <div class="section-header">
+      <div>
+        <div class="section-title">Đối tác <em>nhà xe</em></div>
+        <div class="section-subtitle">Được kiểm duyệt & chứng nhận chất lượng</div>
+      </div>
+      <a href="#" class="see-all">Tất cả nhà xe →</a>
+    </div>
+    <div class="partners-strip">
+      <div class="partner-logo">Phương Trang</div>
+      <div class="partner-logo">Thành Bưởi</div>
+      <div class="partner-logo">Kumho Samco</div>
+      <div class="partner-logo">Hoàng Long</div>
+      <div class="partner-logo">Hà Sơn Hải Vân</div>
+      <div class="partner-logo">The Sinh Tourist</div>
+      <div class="partner-logo">Văn Minh</div>
+      <div class="partner-logo">Thiên Hương</div>
+      <div class="partner-logo">Sao Việt</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CTA ═══ -->
+<section class="cta-section">
+  <div class="cta-inner">
+    <div class="cta-deco">🚌</div>
+    <div class="cta-content">
+      <h2 class="cta-title">Sẵn sàng cho<br><em>chuyến đi tiếp theo?</em></h2>
+      <p class="cta-desc">Hơn 500 tuyến đường đang chờ bạn. Đặt vé ngay hôm nay và nhận ưu đãi lên đến 40%.</p>
+      <div class="cta-btns">
+        <a href="index.html" class="btn-cta-primary">🎫 Đặt vé ngay</a>
+        <a href="register.html" class="btn-cta-outline">🎁 Đăng ký nhận 50K</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <span class="logo-text" style="font-family:'Lexend',sans-serif;font-weight:700;color:white;">
+          Vé<span style="color:var(--gold)">Xe</span>
+        </span>
+        <p class="footer-desc">Nền tảng đặt vé xe, máy bay, tàu hỏa hàng đầu Việt Nam. Nhanh chóng, tiện lợi, giá tốt nhất.</p>
+        <div class="social-links">
+          <a href="#" class="social-link">📘</a>
+          <a href="#" class="social-link">📷</a>
+          <a href="#" class="social-link">▶️</a>
+          <a href="#" class="social-link">🐦</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Dịch vụ</div>
+        <ul class="footer-links">
+          <li><a href="#">Đặt vé xe khách</a></li>
+          <li><a href="#">Đặt vé máy bay</a></li>
+          <li><a href="#">Đặt vé tàu hỏa</a></li>
+          <li><a href="#">Thuê xe du lịch</a></li>
+          <li><a href="#">Tour du lịch</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Hỗ trợ</div>
+        <ul class="footer-links">
+          <li><a href="history.html">Tra cứu vé</a></li>
+          <li><a href="#">Đổi / hoàn vé</a></li>
+          <li><a href="#">Câu hỏi thường gặp</a></li>
+          <li><a href="#">Liên hệ hỗ trợ</a></li>
+          <li><a href="#">Hotline: 1900 6067</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Công ty</div>
+        <ul class="footer-links">
+          <li><a href="about.html">Về VéXe</a></li>
+          <li><a href="#">Tin tức</a></li>
+          <li><a href="#">Tuyển dụng</a></li>
+          <li><a href="#">Chính sách bảo mật</a></li>
+          <li><a href="#">Điều khoản sử dụng</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2024 VéXe. Bảo lưu mọi quyền.</span>
+      <div class="payment-icons">
+        <span class="payment-badge">VISA</span>
+        <span class="payment-badge">MasterCard</span>
+        <span class="payment-badge">MoMo</span>
+        <span class="payment-badge">ZaloPay</span>
+        <span class="payment-badge">VNPay</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/pages/about.js"></script>
+</body>
+</html>

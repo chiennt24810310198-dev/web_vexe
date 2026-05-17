@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lịch sử vé - VéXe</title>
+  <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700;800&family=Be+Vietnam+Pro:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+   <link rel="stylesheet" href="assets/css/global.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/pages/history.css">
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <div class="topbar-inner">
+    <div class="topbar-left">
+      <div class="topbar-commitment"><span>✓</span> Chắc chắn có chỗ</div>
+      <div class="topbar-commitment"><span>✓</span> Giá tốt nhất</div>
+      <div class="topbar-commitment"><span>✓</span> Đặt vé 2 phút</div>
+    </div>
+    <div class="topbar-right">
+      <div class="topbar-hotline">📞 0983879606</div>
+      <div class="topbar-auth">
+        <button class="btn-topbar" onclick="window.location.href='login.html'">Đăng nhập</button>
+        <button class="btn-topbar filled" onclick="window.location.href='register.html'">Đăng ký</button>
+      </div>
+      <div class="lang-select">🌐 VI ▾</div>
+    </div>
+  </div>
+</div>
+
+<!-- HEADER -->
+<header>
+  <div class="header-inner">
+    <a href="index.html" class="logo">
+      <div class="logo-icon">VX</div>
+      <div class="logo-text">Vé<span>Xe</span></div>
+    </a>
+    <nav class="nav">
+      <a href="index.html">Trang chủ</a>
+      <a href="about.html">Giới thiệu</a>
+      <a href="history.html" class="active">Tra cứu vé</a>
+      <div class="nav-search-wrap">
+        <input type="text" placeholder="Tìm tuyến đường, nhà xe...">
+        <button class="nav-search-btn">⌕</button>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<!-- PAGE HERO -->
+<div class="page-hero">
+  <div class="hero-inner">
+    <div class="page-hero-left">
+      <div class="page-hero-icon">🎫</div>
+      <div>
+        <h1 class="page-hero-title">Lịch sử đặt vé</h1>
+        <p class="page-hero-sub">Quản lý tất cả vé bạn đã mua trên VéXe</p>
+      </div>
+    </div>
+    <div class="stats-row">
+      <div class="stat-box">
+        <div class="stat-num" id="statTotal">24</div>
+        <div class="stat-label">Tổng chuyến</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num green" id="statUpcoming">3</div>
+        <div class="stat-label">Sắp đi</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num gold" id="statPoints">1.240</div>
+        <div class="stat-label">Điểm thưởng</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="main-wrap">
+
+  <!-- SEARCH & FILTER BAR -->
+  <div class="filter-bar">
+    <div class="search-input-wrap">
+      <span class="search-icon">🔍</span>
+      <input type="text" class="search-input" placeholder="Tìm theo tuyến đường, nhà xe, mã vé..." id="searchInput" oninput="filterTickets()">
+    </div>
+
+    <div class="filter-tabs" id="filterTabs">
+      <button class="filter-tab active" data-status="all" onclick="switchTab(this)">
+        Tất cả <span class="tab-count" id="cnt-all">24</span>
+      </button>
+      <button class="filter-tab" data-status="upcoming" onclick="switchTab(this)">
+        Sắp đi <span class="tab-count green" id="cnt-upcoming">3</span>
+      </button>
+      <button class="filter-tab" data-status="completed" onclick="switchTab(this)">
+        Đã đi <span class="tab-count" id="cnt-completed">19</span>
+      </button>
+      <button class="filter-tab" data-status="cancelled" onclick="switchTab(this)">
+        Đã huỷ <span class="tab-count red" id="cnt-cancelled">2</span>
+      </button>
+    </div>
+
+    <div class="sort-select-wrap">
+      <select class="sort-select" onchange="sortTickets(this.value)">
+        <option value="newest">Mới nhất</option>
+        <option value="oldest">Cũ nhất</option>
+        <option value="price-high">Giá cao nhất</option>
+        <option value="price-low">Giá thấp nhất</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- TICKET LIST -->
+  <div id="ticketList" class="ticket-list">
+  <!-- VÉ 1 - SẮP ĐI -->
+<div class="ticket-card upcoming">
+  <div class="ticket-main">
+    <div class="transport-icon bus">🚌</div>
+    <div class="route-main">
+      <div class="route-code">
+        <span class="ticket-code">VX-2024-0891</span>
+        <span class="status-badge upcoming">● Sắp đi</span>
+      </div>
+      <div class="route-stops">
+        <div class="stop-city">HCM<div style="font-size:12px;font-weight:400;color:var(--gray);font-family:'Be Vietnam Pro'">TP. Hồ Chí Minh</div></div>
+        <div class="route-line-wrap">
+          <span class="duration-label">7h 30p · 07:00→14:30</span>
+          <div class="route-line-bar"></div>
+        </div>
+        <div class="stop-city">DLT<div style="font-size:12px;font-weight:400;color:var(--gray);font-family:'Be Vietnam Pro'">Đà Lạt</div></div>
+      </div>
+      <div class="route-meta-row">
+        <span class="meta-chip"><span class="chip-icon">📅</span> 22/05/2025</span>
+        <span class="meta-chip"><span class="chip-icon">💺</span> Ghế B12</span>
+        <span class="meta-chip"><span class="chip-icon">🎫</span> Giường nằm VIP 34 chỗ</span>
+      </div>
+    </div>
+    <div class="ticket-price-col">
+      <div class="ticket-price">250.000đ</div>
+      <div class="price-points">+125 điểm</div>
+    </div>
+    <div class="ticket-actions">
+      <button class="btn-action primary">⬇ Tải vé</button>
+      <button class="btn-action danger">✕ Huỷ vé</button>
+    </div>
+  </div>
+  <div class="ticket-bottom">
+    <div class="company-badge">
+      <div class="company-logo">🚌</div>
+      Phương Trang
+    </div>
+    <div class="ticket-amenities">
+      <span class="amenity">❄️ Điều hoà</span>
+      <span class="amenity">🛜 Wi-Fi</span>
+      <span class="amenity">🔌 Sạc điện</span>
+    </div>
+    <button class="btn-view-detail">Xem chi tiết →</button>
+  </div>
+  <div class="countdown-bar">
+    <span class="countdown-icon">⏰</span>
+    <span class="countdown-text">Chuyến đi khởi hành sau</span>
+    <div class="countdown-clock">
+      <div class="clock-unit">06<span>ngày</span></div>
+      <div class="clock-unit">14<span>giờ</span></div>
+      <div class="clock-unit">23<span>phút</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- VÉ 2 - SẮP ĐI -->
+<div class="ticket-card upcoming">
+  <div class="ticket-main">
+    <div class="transport-icon bus">🚌</div>
+    <div class="route-main">
+      <div class="route-code">
+        <span class="ticket-code">VX-2024-0887</span>
+        <span class="status-badge upcoming">● Sắp đi</span>
+      </div>
+      <div class="route-stops">
+        <div class="stop-city">HCM<div style="font-size:12px;font-weight:400;color:var(--gray);font-family:'Be Vietnam Pro'">TP. Hồ Chí Minh</div></div>
+        <div class="route-line-wrap">
+          <span class="duration-label">2h 30p · 08:30→11:00</span>
+          <div class="route-line-bar"></div>
+        </div>
+        <div class="stop-city">VTU<div style="font-size:12px;font-weight:400;color:var(--gray);font-family:'Be Vietnam Pro'">Vũng Tàu</div></div>
+      </div>
+      <div class="route-meta-row">
+        <span class="meta-chip"><span class="chip-icon">📅</span> 19/05/2025</span>
+        <span class="meta-chip"><span class="chip-icon">💺</span> Ghế A05</span>
+        <span class="meta-chip"><span class="chip-icon">🎫</span> Giường nằm 45 chỗ</span>
+      </div>
+    </div>
+    <div class="ticket-price-col">
+      <div class="ticket-price">130.000đ</div>
+      <div class="price-points">+65 điểm</div>
+    </div>
+    <div class="ticket-actions">
+      <button class="btn-action primary">⬇ Tải vé</button>
+      <button class="btn-action danger">✕ Huỷ vé</button>
+    </div>
+  </div>
+  <div class="ticket-bottom">
+    <div class="company-badge">
+      <div class="company-logo">🚌</div>
+      Kumho Samco
+    </div>
+    <div class="ticket-amenities">
+      <span class="amenity">❄️ Điều hoà</span>
+      <span class="amenity">🛜 Wi-Fi</span>
+    </div>
+    <button class="btn-view-detail">Xem chi tiết →</button>
+  </div>
+  <div class="countdown-bar">
+    <span class="countdown-icon">⏰</span>
+    <span class="countdown-text">Chuyến đi khởi hành sau</span>
+    <div class="countdown-clock">
+      <div class="clock-unit">03<span>ngày</span></div>
+      <div class="clock-unit">09<span>giờ</span></div>
+      <div class="clock-unit">41<span>phút</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- VÉ 3 - SẮP ĐI -->
+<div class="ticket-card upcoming">
+  <div class="ticket-main">
+    <div class="transport-icon bus">🚌</div>
+    <div class="route-main">
+      <div class="route-code">
+        <span class="ticket-code">VX-2024-0873</span>
+        <span class="status-badge upcoming">● Sắp đi</span>
+      </div>
+      <div class="route-stops">
+        <div class="stop-city">HAN<div style="font-size:12px;font-weight:400;color:var(--gray);font-family:'Be Vietnam Pro'">Hà Nội</div></div>
+        <div class="route-line-wrap">
+          <span class="duration-label">2h 30p · 06:00→08:30</span>
+          <div class="route-line-bar"></div>
+        </div>
+        <div class="stop-city">HPH<div style="font-size:12px;font-weight:400;color:var(--gray);font-family:'Be Vietnam Pro'">Hải Phòng</div></div>
+      </div>
+      <div class="route-meta-row">
+        <span class="meta-chip"><span class="chip-icon">📅</span> 24/05/2025</span>
+        <span class="meta-chip"><span class="chip-icon">💺</span> Ghế C03</span>
+        <span class="meta-chip"><span class="chip-icon">🎫</span> Xe limousine 9 chỗ</span>
+      </div>
+    </div>
+    <div class="ticket-price-col">
+      <div class="ticket-price">110.000đ</div>
+      <div class="price-points">+55 điểm</div>
+    </div>
+    <div class="ticket-actions">
+      <button class="btn-action primary">⬇ Tải vé</button>
+      <button class="btn-action danger">✕ Huỷ vé</button>
+    </div>
+  </div>
+  <div class="ticket-bottom">
+    <div class="company-badge">
+      <div class="company-logo">🚌</div>
+      Hoàng Long
+    </div>
+    <div class="ticket-amenities">
+      <span class="amenity">❄️ Điều hoà</span>
+      <span class="amenity">🔌 Sạc điện</span>
+    </div>
+    <button class="btn-view-detail">Xem chi tiết →</button>
+  </div>
+  <div class="countdown-bar">
+    <span class="countdown-icon">⏰</span>
+    <span class="countdown-text">Chuyến đi khởi hành sau</span>
+    <div class="countdown-clock">
+      <div class="clock-unit">08<span>ngày</span></div>
+      <div class="clock-unit">00<span>giờ</span></div>
+      <div class="clock-unit">12<span>phút</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- VÉ 4 - ĐÃ ĐI -->
+<div class="ticket-card completed">
+  <div class="ticket-main">
+    <div class="transport-icon bus">🚌</div>
+    <div class="route-main">
+      <div class="route-code">
+        <span class="ticket-code">VX-2024-0801</span>
+        <span class="status-badge completed">✓ Đã đi</span>
+      </div>
+      <div class="route-stops">
+        <div class="stop-city">HCM<div style="font-size:12px;font-weight:400;color:var(--gray);font-family:'Be Vietnam Pro'">TP. Hồ Chí Minh</div></div>
+        <div class="route-line-wrap">
+          <span class="duration-label">9h 30p · 20:00→05:30</span>
+          <div class="route-line-bar"></div>
+        </div>
+        <div class="stop-city">NTR<div style="font-size:12px;font-weight:400;color:var(--gray);font-family:'Be Vietnam Pro'">Nha Trang</div></div>
+      </div>
+      <div class="route-meta-row">
+        <span class="meta-chip"><span class="chip-icon">📅</span> 30/04/2025</span>
+        <span class="meta-chip"><span class="chip-icon">💺</span> Ghế D08</span>
+        <span class="meta-chip"><span class="chip-icon">⭐</span> ★★★★☆</span>
+      </div>
+    </div>
+    <div class="ticket-price-col">
+      <div class="ticket-price">280.000đ</div>
+      <div class="price-points">+140 điểm đã nhận</div>
+    </div>
+    <div class="ticket-actions">
+      <button class="btn-action outline">⬇ Tải vé</button>
+      <button class="btn-action outline">🔁 Đặt lại</button>
+    </div>
+  </div>
+  <div class="ticket-bottom">
+    <div class="company-badge">
+      <div class="company-logo">🚌</div>
+      Thành Bưởi
+    </div>
+    <div class="ticket-amenities">
+      <span class="amenity">❄️ Điều hoà</span>
+      <span class="amenity">🛜 Wi-Fi</span>
+      <span class="amenity">🍱 Suất ăn</span>
+    </div>
+    <button class="btn-view-detail">Xem chi tiết →</button>
+  </div>
+</div>
+
+<!-- VÉ 5 - ĐÃ ĐI -->
+<div class="ticket-card completed">
+  <div class="ticket-main">
+    <div class="transport-icon bus">🚌</div>
+    <div class="route-main">
+      <div class="route-code">
+        <span class="ticket-code">VX-2024-0775</span>
+        <span class="status-badge completed">✓ Đã đi</span>
+      </div>
+      <div class="route-stops">
+        <div class="stop-city">DAD<div style="font-size:12px;font-weight:400;color:var(--gray);font-family:'Be Vietnam Pro'">Đà Nẵng</div></div>
+        <div class="route-line-wrap">
+          <span class="duration-label">2h 15p · 09:30→11:45</span>
+          <div class="route-line-bar"></div>
+        </div>
+        <div class="stop-city">HUE<div style="font-size:12px;font-weight:400;color:var(--gray);font-family:'Be Vietnam Pro'">Huế</div></div>
+      </div>
+      <div class="route-meta-row">
+        <span class="meta-chip"><span class="chip-icon">📅</span> 15/04/2025</span>
+        <span class="meta-chip"><span class="chip-icon">💺</span> Ghế B07</span>
+        <span class="meta-chip"><span class="chip-icon">⭐</span> ★★★★★</span>
+      </div>
+    </div>
+    <div class="ticket-price-col">
+      <div class="ticket-price">90.000đ</div>
+      <div class="price-points">+45 điểm đã nhận</div>
+    </div>
+    <div class="ticket-actions">
+      <button class="btn-action outline">⬇ Tải vé</button>
+      <button class="btn-action outline">🔁 Đặt lại</button>
+    </div>
+  </div>
+  <div class="ticket-bottom">
+    <div class="company-badge">
+      <div class="company-logo">🚌</div>
+      Mai Linh Express
+    </div>
+    <div class="ticket-amenities">
+      <span class="amenity">❄️ Điều hoà</span>
+    </div>
+    <button class="btn-view-detail">Xem chi tiết →</button>
+  </div>
+</div>
+
+<!-- VÉ 6 - ĐÃ ĐI -->
+<div class="ticket-card completed">
+  <div class="ticket-main">
+    <div class="transport-icon bus">🚌</div>
+    <div class="route-main">
+      <div class="route-code">
+        <span class="ticket-code">VX-2024-0655</span>
+        <span class="status-badge completed">✓ Đã đi</span>
+      </div>
+      <div class="route-stops">
+        <div class="stop-city">HAN<div style="font-size:12px;font-weight:400;color:var(--gray);font-family:'Be Vietnam Pro'">Hà Nội</div></div>
+        <div class="route-line-wrap">
+          <span class="duration-label">8h · 22:00→06:00</span>
+          <div class="route-line-bar"></div>
+        </div>
+        <div class="stop-city">SPA<div style="font-size:12px;font-weight:400;color:var(--gray);font-family:'Be Vietnam Pro'">Sapa</div></div>
+      </div>
+      <div class="route-meta-row">
+        <span class="meta-chip"><span class="chip-icon">📅</span> 28/02/2025</span>
+        <span class="meta-chip"><span class="chip-icon">💺</span> Ghế D04</span>
+        <span class="meta-chip"><span class="chip-icon">⭐</span> ★★★★★</span>
+      </div>
+    </div>
+    <div class="ticket-price-col">
+      <div class="ticket-price">320.000đ</div>
+      <div class="price-points">+160 điểm đã nhận</div>
+    </div>
+    <div class="ticket-actions">
+      <button class="btn-action outline">⬇ Tải vé</button>
+      <button class="btn-action outline">🔁 Đặt lại</button>
+    </div>
+  </div>
+  <div class="ticket-bottom">
+    <div class="company-badge">
+      <div class="company-logo">🚌</div>
+      Sapa Express
+    </div>
+    <div class="ticket-amenities">
+      <span class="amenity">❄️ Điều hoà</span>
+      <span class="amenity">🛜 Wi-Fi</span>
+      <span class="amenity">🔌 Sạc điện</span>
+    </div>
+    <button class="btn-view-detail">Xem chi tiết →</button>
+  </div>
+</div>
+
+<!-- VÉ 7 - ĐÃ HUỶ -->
+<div class="ticket-card cancelled">
+  <div class="ticket-main">
+    <div class="transport-icon bus" style="opacity:0.45">🚌</div>
+    <div class="route-main">
+      <div class="route-code">
+        <span class="ticket-code">VX-2024-0590</span>
+        <span class="status-badge cancelled">✕ Đã huỷ</span>
+      </div>
+      <div class="route-stops" style="opacity:0.6">
+        <div class="stop-city">HCM<div style="font-size:12px;font-weight:400;color:var(--gray);font-family:'Be Vietnam Pro'">TP. Hồ Chí Minh</div></div>
+        <div class="route-line-wrap">
+          <span class="duration-label">11h · 18:00→05:00</span>
+          <div class="route-line-bar"></div>
+        </div>
+        <div class="stop-city">QNH<div style="font-size:12px;font-weight:400;color:var(--gray);font-family:'Be Vietnam Pro'">Quy Nhơn</div></div>
+      </div>
+      <div class="route-meta-row">
+        <span class="meta-chip"><span class="chip-icon">📅</span> 30/01/2025</span>
+        <span class="meta-chip"><span class="chip-icon">💺</span> Ghế B15</span>
+        <span class="meta-chip" style="color:var(--green)"><span class="chip-icon">✓</span> Đã hoàn tiền</span>
+      </div>
+    </div>
+    <div class="ticket-price-col">
+      <div class="ticket-price" style="color:var(--gray);text-decoration:line-through">300.000đ</div>
+    </div>
+    <div class="ticket-actions">
+      <button class="btn-action disabled" disabled>Đã huỷ</button>
+    </div>
+  </div>
+  <div class="ticket-bottom">
+    <div class="company-badge">
+      <div class="company-logo">🚌</div>
+      Phương Trang
+    </div>
+    <span style="font-size:12px;color:var(--gray)">Lý do: Thay đổi lịch trình cá nhân</span>
+    <button class="btn-view-detail">Xem chi tiết →</button>
+  </div>
+</div>
+
+<!-- VÉ 8 - ĐÃ HUỶ -->
+<div class="ticket-card cancelled">
+  <div class="ticket-main">
+    <div class="transport-icon bus" style="opacity:0.45">🚌</div>
+    <div class="route-main">
+      <div class="route-code">
+        <span class="ticket-code">VX-2024-0501</span>
+        <span class="status-badge cancelled">✕ Đã huỷ</span>
+      </div>
+      <div class="route-stops" style="opacity:0.6">
+        <div class="stop-city">HAN<div style="font-size:12px;font-weight:400;color:var(--gray);font-family:'Be Vietnam Pro'">Hà Nội</div></div>
+        <div class="route-line-wrap">
+          <span class="duration-label">13h · 21:00→10:00</span>
+          <div class="route-line-bar"></div>
+        </div>
+        <div class="stop-city">DAD<div style="font-size:12px;font-weight:400;color:var(--gray);font-family:'Be Vietnam Pro'">Đà Nẵng</div></div>
+      </div>
+      <div class="route-meta-row">
+        <span class="meta-chip"><span class="chip-icon">📅</span> 05/01/2025</span>
+        <span class="meta-chip"><span class="chip-icon">💺</span> Ghế C06</span>
+        <span class="meta-chip" style="color:var(--green)"><span class="chip-icon">✓</span> Đã hoàn tiền</span>
+      </div>
+    </div>
+    <div class="ticket-price-col">
+      <div class="ticket-price" style="color:var(--gray);text-decoration:line-through">350.000đ</div>
+    </div>
+    <div class="ticket-actions">
+      <button class="btn-action disabled" disabled>Đã huỷ</button>
+    </div>
+  </div>
+  <div class="ticket-bottom">
+    <div class="company-badge">
+      <div class="company-logo">🚌</div>
+      Hoàng Long
+    </div>
+    <span style="font-size:12px;color:var(--gray)">Lý do: Nhà xe huỷ chuyến do thời tiết xấu</span>
+    <button class="btn-view-detail">Xem chi tiết →</button>
+  </div>
+</div>  
+
+
+  <!-- EMPTY STATE -->
+  <div class="empty-state" id="emptyState" style="display:none;">
+    <div class="empty-icon">🎫</div>
+    <div class="empty-title">Không tìm thấy vé nào</div>
+    <div class="empty-sub">Thử thay đổi bộ lọc hoặc từ khoá tìm kiếm</div>
+    <a href="index.html" class="btn-book-new">+ Đặt vé mới</a>
+  </div>
+
+</div>
+
+<!-- TICKET DETAIL DRAWER -->
+<div class="drawer-overlay" id="drawerOverlay" onclick="closeDrawer()"></div>
+<div class="drawer-panel" id="drawerPanel">
+  <div class="dr-header">
+    <div class="dr-toprow">
+      <div class="dr-title">Chi tiết vé</div>
+      <button class="dr-close" onclick="closeDrawer()">✕</button>
+    </div>
+  </div>
+  <div class="dr-body" id="drBody"></div>
+</div>
+
+<script src="assets/js/pages/history.js"></script>
+</body>
+</html>

@@ -1,0 +1,215 @@
+/* ─── VARIABLES ─── */
+:root {
+  --navy: #0060C4;
+  --navy-dark: #004A9C;
+  --navy-deeper: #00367A;
+  --gold: #FFC500;
+  --gold-dark: #E6AF00;
+  --white: #FFFFFF;
+  --off-white: #F8FAFF;
+  --gray-light: #EEF2F8;
+  --gray: #8B9AB5;
+  --text-dark: #0D1F3C;
+  --text-mid: #3A5070;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Be Vietnam Pro', sans-serif;
+  background: var(--off-white);
+  color: var(--text-dark);
+}
+
+/* ─── TOP BAR ─── */
+.topbar {
+  background: var(--navy-deeper);
+  padding: 8px 0;
+  font-size: 12.5px;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.topbar-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.topbar-left {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+}
+
+.topbar-commitment {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.topbar-commitment span {
+  color: var(--gold);
+  font-size: 13px;
+}
+
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.topbar-hotline {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-weight: 600;
+  color: var(--gold);
+}
+
+.topbar-auth {
+  display: flex;
+  gap: 8px;
+}
+
+.btn-topbar {
+  padding: 4px 14px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-family: inherit;
+  cursor: pointer;
+  font-weight: 500;
+  border: 1.5px solid rgba(255, 255, 255, 0.3);
+  background: transparent;
+  color: white;
+}
+
+.btn-topbar:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.btn-topbar.filled {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: var(--navy-deeper);
+  font-weight: 600;
+}
+
+.btn-topbar.filled:hover {
+  background: var(--gold-dark);
+}
+
+.lang-select {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  cursor: pointer;
+  padding: 3px 8px;
+  border-radius: 6px;
+  font-size: 12px;
+}
+
+.lang-select:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* ─── HEADER ─── */
+header {
+  background: var(--navy);
+  padding: 14px 0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.header-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+}
+
+.logo-icon {
+  width: 42px;
+  height: 42px;
+  background: var(--gold);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Lexend', sans-serif;
+  font-weight: 800;
+  font-size: 18px;
+  color: var(--navy-deeper);
+}
+
+.logo-text {
+  font-family: 'Lexend', sans-serif;
+  font-weight: 700;
+  font-size: 22px;
+  color: white;
+}
+
+.logo-text span {
+  color: var(--gold);
+}
+
+.nav {
+  display: flex;
+  gap: 4px;
+}
+
+.nav a {
+  color: rgba(255, 255, 255, 0.82);
+  text-decoration: none;
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.nav a:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: white;
+}
+
+.nav a.active {
+  background: rgba(255, 255, 255, 0.15);
+  color: white;
+}
+
+/* ─── HERO ─── */
+.hero {
+  background: linear-gradient(135deg, #004A9C 0%, #0060C4 60%, #1589FF 100%);
+  padding: 48px 0 80px;
+  min-height: 520px;
+}
+
+.flash-badge {
+  background: #FF4E42;
+  color: white;
+  padding: 6px 16px 6px 12px;
+  border-radius: 24px;
+  font-size: 12px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}

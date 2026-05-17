@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kết quả vé máy bay - VéXe</title>
+  <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700;800&family=Be+Vietnam+Pro:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+ <link rel="stylesheet" href="assets/css/global.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+   <link rel="stylesheet" href="assets/css/pages/results.css">
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="header-inner">
+    <a href="index.html" class="logo">
+      <div class="logo-icon">VX</div>
+      <span class="logo-text">Vé<span>Xe</span></span>
+    </a>
+    <div class="header-search">
+      <div class="hs-seg">✈️ Máy bay</div>
+      <div class="hs-sep">|</div>
+      <div class="hs-seg">
+        <span>Hà Nội</span>
+        <span class="hs-arrow">→</span>
+        <span>TP. Hồ Chí Minh</span>
+      </div>
+      <div class="hs-sep">|</div>
+      <div class="hs-date">Thứ Sáu, 16/05/2026</div>
+      <div class="hs-sep">|</div>
+      <span class="hs-class">Phổ thông · 1 khách</span>
+      <button class="hs-edit" onclick="window.location.href='index.html'">Sửa</button>
+    </div>
+    <div style="color:rgba(255,255,255,0.7);font-size:13px;white-space:nowrap;">📞 0983879606</div>
+  </div>
+</header>
+
+<!-- BREADCRUMB -->
+<div class="breadcrumb">
+  <div class="breadcrumb-inner">
+    <a href="index.html">Trang chủ</a>
+    <span class="breadcrumb-sep">›</span>
+    <a href="#">Máy bay</a>
+    <span class="breadcrumb-sep">›</span>
+    <span>Hà Nội → TP. Hồ Chí Minh</span>
+  </div>
+</div>
+
+<!-- MAIN -->
+<div class="main-wrap">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <h3>🎛️ Bộ lọc</h3>
+      <button class="btn-reset">Xóa lọc</button>
+    </div>
+    <div class="filter-section">
+      <div class="filter-title">💰 Khoảng giá</div>
+      <div class="price-range">
+        <input type="range" min="400000" max="6000000" value="3000000" step="100000">
+        <div class="price-labels"><span>400.000đ</span><span class="price-val">3.000.000đ</span></div>
+      </div>
+    </div>
+    <div class="filter-section">
+      <div class="filter-title">✈️ Điểm dừng</div>
+      <div class="stop-chips">
+        <div class="stop-chip selected">Tất cả</div>
+        <div class="stop-chip">Bay thẳng</div>
+        <div class="stop-chip">1 điểm</div>
+      </div>
+    </div>
+    <div class="filter-section">
+      <div class="filter-title">🕐 Giờ cất cánh</div>
+      <div class="time-chips">
+        <div class="time-chip selected"><span class="time-chip-icon">🌅</span><span class="time-chip-label">Sáng sớm</span><span class="time-chip-range">00:00–06:00</span></div>
+        <div class="time-chip selected"><span class="time-chip-icon">☀️</span><span class="time-chip-label">Buổi sáng</span><span class="time-chip-range">06:00–12:00</span></div>
+        <div class="time-chip selected"><span class="time-chip-icon">🌤️</span><span class="time-chip-label">Buổi chiều</span><span class="time-chip-range">12:00–18:00</span></div>
+        <div class="time-chip selected"><span class="time-chip-icon">🌙</span><span class="time-chip-label">Buổi tối</span><span class="time-chip-range">18:00–24:00</span></div>
+      </div>
+    </div>
+    <div class="filter-section">
+      <div class="filter-title">🏢 Hãng bay</div>
+      <div class="filter-options">
+        <label class="filter-opt"><input type="checkbox" checked><span class="filter-opt-label">Vietnam Airlines</span><span class="filter-count">14</span></label>
+        <label class="filter-opt"><input type="checkbox" checked><span class="filter-opt-label">VietJet Air</span><span class="filter-count">18</span></label>
+        <label class="filter-opt"><input type="checkbox" checked><span class="filter-opt-label">Bamboo Airways</span><span class="filter-count">10</span></label>
+        <label class="filter-opt"><input type="checkbox"><span class="filter-opt-label">Pacific Airlines</span><span class="filter-count">6</span></label>
+      </div>
+    </div>
+    <div class="filter-section">
+      <div class="filter-title">💺 Hạng ghế</div>
+      <div class="filter-options">
+        <label class="filter-opt"><input type="checkbox" checked><span class="filter-opt-label">Phổ thông</span><span class="filter-count">32</span></label>
+        <label class="filter-opt"><input type="checkbox" checked><span class="filter-opt-label">Phổ thông linh hoạt</span><span class="filter-count">10</span></label>
+        <label class="filter-opt"><input type="checkbox" checked><span class="filter-opt-label">Thương gia</span><span class="filter-count">6</span></label>
+      </div>
+    </div>
+    <div class="filter-section">
+      <div class="filter-title">✨ Tiện ích</div>
+      <div class="filter-options">
+        <label class="filter-opt"><input type="checkbox"><span class="filter-opt-label">Có WiFi</span></label>
+        <label class="filter-opt"><input type="checkbox"><span class="filter-opt-label">Bao gồm bữa ăn</span></label>
+        <label class="filter-opt"><input type="checkbox"><span class="filter-opt-label">Hành lý ký gửi</span></label>
+        <label class="filter-opt"><input type="checkbox"><span class="filter-opt-label">Hoàn vé miễn phí</span></label>
+      </div>
+    </div>
+  </aside>
+
+  <!-- RESULTS -->
+  <div class="results-col">
+
+    <div class="date-tabs">
+      <button class="date-tab"><span class="date-tab-day">Chủ nhật</span><span class="date-tab-date">17/05</span><span class="date-tab-price">từ 899.000đ</span></button>
+      <button class="date-tab active"><span class="date-tab-day">Thứ hai</span><span class="date-tab-date">18/05</span><span class="date-tab-price">từ 799.000đ</span></button>
+      <button class="date-tab"><span class="date-tab-day">Thứ ba</span><span class="date-tab-date">19/05</span><span class="date-tab-price">từ 1.100.000đ</span></button>
+      <button class="date-tab"><span class="date-tab-day">Chủ tư</span><span class="date-tab-date">20/05</span><span class="date-tab-price">từ 1.050.000đ</span></button>
+      <button class="date-tab"><span class="date-tab-day">Thứ năm</span><span class="date-tab-date">21/05</span><span class="date-tab-price">từ 850.000đ</span></button>
+    </div>
+
+    <div class="results-bar">
+      <div class="results-count">Tìm thấy <strong>4</strong> chuyến bay · <span style="color:var(--gray)">Hà Nội → TP. Hồ Chí Minh</span></div>
+      <div class="sort-wrap">
+        <span class="sort-label">Sắp xếp:</span>
+        <div class="sort-btns">
+          <button class="sort-btn active">Giá thấp nhất</button>
+          <button class="sort-btn">Cất cánh sớm</button>
+          <button class="sort-btn">Bay nhanh nhất</button>
+          <button class="sort-btn">Đánh giá cao</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── FLIGHT 1: VietJet Air ── -->
+    <div class="flight-card">
+      <div class="flight-card-top">
+        <div class="airline-info">
+          <div class="airline-logo">🛫</div>
+          <div class="airline-meta">
+            <span class="airline-name">VietJet Air</span>
+            <span class="airline-code">VJ-135</span>
+          </div>
+          <span class="flight-class-badge">Phổ thông</span>
+          <div class="airline-rating"><span class="star">★</span> 4.3 · 2.810 đánh giá</div>
+        </div>
+        <div class="flight-route">
+          <div class="route-point">
+            <div class="route-iata">HAN</div>
+            <div class="route-city">Nội Bài</div>
+            <div class="route-time">06:05</div>
+          </div>
+          <div class="flight-middle">
+            <div class="flight-duration">2h 05m</div>
+            <div class="flight-line-wrap">
+              <div class="flight-line-bar"></div>
+              <span class="plane-icon">✈️</span>
+            </div>
+            <span class="flight-stops direct">Bay thẳng</span>
+          </div>
+          <div class="route-point">
+            <div class="route-iata">SGN</div>
+            <div class="route-city">Tân Sơn Nhất</div>
+            <div class="route-time">08:10</div>
+          </div>
+        </div>
+        <div class="flight-cta">
+          <div class="flight-price">
+            <div class="price-orig">1.200.000đ</div>
+            <div class="price-main sale">799.000đ</div>
+            <div class="price-unit">/ người</div>
+          </div>
+          <div class="seats-left few">⚡ Còn 4 ghế</div>
+          <button class="btn-book">Đặt vé</button>
+        </div>
+      </div>
+      <div class="flight-card-bottom">
+        <div class="amenity"><span class="amenity-icon">🧳</span> Xách tay 7kg</div>
+        <div class="amenity"><span class="amenity-icon">🍱</span> Mua thêm bữa ăn</div>
+        <div class="amenity"><span class="amenity-icon">↩️</span> Hoàn vé có phí</div>
+        <div class="sale-tag">🔥 Giảm 33%</div>
+      </div>
+    </div>
+
+    <!-- ── FLIGHT 2: Vietnam Airlines ── -->
+    <div class="flight-card">
+      <div class="flight-card-top">
+        <div class="airline-info">
+          <div class="airline-logo">✈️</div>
+          <div class="airline-meta">
+            <span class="airline-name">Vietnam Airlines</span>
+            <span class="airline-code">VN-217</span>
+          </div>
+          <span class="flight-class-badge">Phổ thông linh hoạt</span>
+          <div class="airline-rating"><span class="star">★</span> 4.6 · 5.430 đánh giá</div>
+        </div>
+        <div class="flight-route">
+          <div class="route-point">
+            <div class="route-iata">HAN</div>
+            <div class="route-city">Nội Bài</div>
+            <div class="route-time">08:30</div>
+          </div>
+          <div class="flight-middle">
+            <div class="flight-duration">2h 10m</div>
+            <div class="flight-line-wrap">
+              <div class="flight-line-bar"></div>
+              <span class="plane-icon">✈️</span>
+            </div>
+            <span class="flight-stops direct">Bay thẳng</span>
+          </div>
+          <div class="route-point">
+            <div class="route-iata">SGN</div>
+            <div class="route-city">Tân Sơn Nhất</div>
+            <div class="route-time">10:40</div>
+          </div>
+        </div>
+        <div class="flight-cta">
+          <div class="flight-price">
+            <div class="price-main">1.250.000đ</div>
+            <div class="price-unit">/ người</div>
+          </div>
+          <div class="seats-left ok">✓ Còn nhiều chỗ</div>
+          <button class="btn-book">Đặt vé</button>
+        </div>
+      </div>
+      <div class="flight-card-bottom">
+        <div class="amenity"><span class="amenity-icon">🧳</span> Hành lý 23kg</div>
+        <div class="amenity"><span class="amenity-icon">🍱</span> Bữa ăn miễn phí</div>
+        <div class="amenity"><span class="amenity-icon">↩️</span> Hoàn vé miễn phí</div>
+        <div class="amenity"><span class="amenity-icon">📶</span> WiFi trên máy bay</div>
+      </div>
+    </div>
+
+    <!-- ── FLIGHT 3: Bamboo Airways Business ── -->
+    <div class="flight-card">
+      <div class="flight-card-top">
+        <div class="airline-info">
+          <div class="airline-logo">🎋</div>
+          <div class="airline-meta">
+            <span class="airline-name">Bamboo Airways</span>
+            <span class="airline-code">QH-201</span>
+          </div>
+          <span class="flight-class-badge business">Thương gia</span>
+          <div class="airline-rating"><span class="star">★</span> 4.7 · 1.890 đánh giá</div>
+        </div>
+        <div class="flight-route">
+          <div class="route-point">
+            <div class="route-iata">HAN</div>
+            <div class="route-city">Nội Bài</div>
+            <div class="route-time">13:15</div>
+          </div>
+          <div class="flight-middle">
+            <div class="flight-duration">2h 10m</div>
+            <div class="flight-line-wrap">
+              <div class="flight-line-bar"></div>
+              <span class="plane-icon">✈️</span>
+            </div>
+            <span class="flight-stops direct">Bay thẳng</span>
+          </div>
+          <div class="route-point">
+            <div class="route-iata">SGN</div>
+            <div class="route-city">Tân Sơn Nhất</div>
+            <div class="route-time">15:25</div>
+          </div>
+        </div>
+        <div class="flight-cta">
+          <div class="flight-price">
+            <div class="price-orig">4.800.000đ</div>
+            <div class="price-main sale">3.990.000đ</div>
+            <div class="price-unit">/ người</div>
+          </div>
+          <div class="seats-left few">⚡ Còn 2 ghế</div>
+          <button class="btn-book">Đặt vé</button>
+        </div>
+      </div>
+      <div class="flight-card-bottom">
+        <div class="amenity"><span class="amenity-icon">🧳</span> Hành lý 30kg</div>
+        <div class="amenity"><span class="amenity-icon">🍽️</span> Bữa ăn cao cấp</div>
+        <div class="amenity"><span class="amenity-icon">📶</span> WiFi tốc độ cao</div>
+        <div class="amenity"><span class="amenity-icon">↩️</span> Hoàn vé miễn phí</div>
+        <div class="sale-tag">🔥 Giảm 17%</div>
+      </div>
+    </div>
+
+    <!-- ── FLIGHT 4: VietJet chiều tối ── -->
+    <div class="flight-card">
+      <div class="flight-card-top">
+        <div class="airline-info">
+          <div class="airline-logo">🛫</div>
+          <div class="airline-meta">
+            <span class="airline-name">VietJet Air</span>
+            <span class="airline-code">VJ-197</span>
+          </div>
+          <span class="flight-class-badge">Phổ thông</span>
+          <div class="airline-rating"><span class="star">★</span> 4.3 · 2.810 đánh giá</div>
+        </div>
+        <div class="flight-route">
+          <div class="route-point">
+            <div class="route-iata">HAN</div>
+            <div class="route-city">Nội Bài</div>
+            <div class="route-time">19:45</div>
+          </div>
+          <div class="flight-middle">
+            <div class="flight-duration">2h 10m</div>
+            <div class="flight-line-wrap">
+              <div class="flight-line-bar"></div>
+              <span class="plane-icon">✈️</span>
+            </div>
+            <span class="flight-stops direct">Bay thẳng</span>
+          </div>
+          <div class="route-point">
+            <div class="route-iata">SGN</div>
+            <div class="route-city">Tân Sơn Nhất</div>
+            <div class="route-time">21:55</div>
+          </div>
+        </div>
+        <div class="flight-cta">
+          <div class="flight-price">
+            <div class="price-main">950.000đ</div>
+            <div class="price-unit">/ người</div>
+          </div>
+          <div class="seats-left ok">✓ Còn nhiều chỗ</div>
+          <button class="btn-book">Đặt vé</button>
+        </div>
+      </div>
+      <div class="flight-card-bottom">
+        <div class="amenity"><span class="amenity-icon">🧳</span> Xách tay 7kg</div>
+        <div class="amenity"><span class="amenity-icon">🍱</span> Mua thêm bữa ăn</div>
+        <div class="amenity"><span class="amenity-icon">↩️</span> Hoàn vé có phí</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+</body>
+</html>
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+      const origin = localStorage.getItem('search_origin');
+      const dest = localStorage.getItem('search_dest');
+      
+      if (origin && dest) {
+        // Tạo máy quét TreeWalker để đi qua tất cả các chữ (text) trên trang web
+        const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null, false);
+        let node;
+        
+        while ((node = walker.nextNode())) {
+          // Thay thế bất kỳ chữ "Hà Nội" nào tìm thấy thành Nơi đi
+          if (node.nodeValue.includes('Hà Nội')) {
+            node.nodeValue = node.nodeValue.replace('Hà Nội', origin);
+          }
+          
+          // Thay thế bất kỳ chữ "TP. Hồ Chí Minh" (hoặc TP. HCM) nào thành Nơi đến
+          if (node.nodeValue.includes('TP. Hồ Chí Minh')) {
+            node.nodeValue = node.nodeValue.replace('TP. Hồ Chí Minh', dest);
+          }
+          if (node.nodeValue.includes('TP. HCM')) {
+            node.nodeValue = node.nodeValue.replace('TP. HCM', dest);
+          }
+        }
+      }
+    });
+  </script>

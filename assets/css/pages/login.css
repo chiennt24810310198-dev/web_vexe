@@ -1,0 +1,320 @@
+/* ===========================
+   Reset
+   =========================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* ===========================
+   Biến màu
+   =========================== */
+:root {
+  --primary:    #0064F0;
+  --bg:         #f0f4f8;
+  --surface:    #ffffff;
+  --border:     #d1dbe8;
+  --text:       #1a202c;
+  --text-muted: #6b7a90;
+  --link:       #0064F0;
+  --error:      #e53e3e; /* Thêm màu cho lỗi */
+}
+
+/* ===========================
+   Body
+   =========================== */
+body {
+  font-family: 'Be Vietnam Pro', Arial, sans-serif; /* Ưu tiên font từ HTML */
+  background: var(--bg);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ===========================
+   Header
+   =========================== */
+header {
+  background: #0055C8;
+  height: 64px;
+  padding: 0 40px;
+  display: flex;
+  align-items: center;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+}
+
+.logo-icon {
+  width: 42px;
+  height: 42px;
+  background: #FFC500;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 18px;
+  color: #00367A;
+}
+
+.logo-text {
+  font-weight: 700;
+  font-size: 22px;
+  color: white;
+}
+
+.logo-text span {
+  color: #FFC500;
+}
+
+/* ===========================
+   Main & Card
+   =========================== */
+main {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 16px;
+}
+
+.card {
+  background: var(--surface);
+  border-radius: 16px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.10);
+  padding: 40px 36px;
+  width: 100%;
+  max-width: 420px;
+}
+
+.card-title {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 4px;
+}
+
+.card-subtitle {
+  font-size: 0.875rem;
+  color: var(--text-muted);
+  margin-bottom: 28px;
+}
+
+/* ===========================
+   Inputs & Form Groups
+   =========================== */
+.form-group {
+  margin-bottom: 16px;
+}
+
+label {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 6px;
+}
+
+input[type="tel"],
+input[type="password"] {
+  width: 100%;
+  height: 46px;
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  padding: 0 14px;
+  font-size: 0.9rem;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+input:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(0, 100, 240, 0.12);
+}
+
+/* Phone Row */
+.phone-row {
+  display: flex;
+  gap: 8px;
+}
+
+.phone-prefix {
+  width: 72px;
+  height: 46px;
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  background: #f8fafc;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Password Toggle */
+.pwd-wrap {
+  position: relative;
+}
+
+.eye-btn {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 1rem;
+  color: var(--text-muted);
+}
+
+/* Error Messages */
+.error-msg {
+  display: none; /* Ẩn mặc định, hiện bằng JS */
+  color: var(--error);
+  font-size: 0.75rem;
+  margin-top: 4px;
+}
+
+/* ===========================
+   Buttons & Links
+   =========================== */
+.btn-primary {
+  width: 100%;
+  height: 48px;
+  background: var(--primary);
+  color: #ffffff;
+  border: none;
+  border-radius: 10px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 4px;
+}
+
+.btn-primary:hover { opacity: 0.9; }
+
+.forgot {
+  display: block;
+  text-align: right;
+  font-size: 0.78rem;
+  color: var(--link);
+  text-decoration: none;
+  margin-top: 8px;
+  font-weight: 500;
+}
+
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 20px 0;
+  color: var(--text-muted);
+  font-size: 0.8rem;
+}
+
+.divider::before, .divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
+.btn-google {
+  width: 100%;
+  height: 46px;
+  background: #fff;
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-weight: 500;
+}
+
+/* Signup Row (Sửa lỗi sai tên class từ signup thành signin) */
+.signin-row {
+  text-align: center;
+  margin-top: 24px;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.signin-row a {
+  color: var(--link);
+  font-weight: 600;
+  text-decoration: none;
+}
+/* Row chứa checkbox */
+.show-pwd-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+/* Chỉnh kích thước ô checkbox */
+.show-pwd-row input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+}
+
+/* Chỉnh nhãn đi kèm checkbox */
+.show-pwd-row label {
+  margin-bottom: 0; /* Ghi đè label mặc định */
+  font-weight: 500;
+  color: var(--text-muted);
+  cursor: pointer;
+  user-select: none; /* Ngăn bôi đen chữ khi click nhanh */
+}
+
+/* Khi di chuột vào chữ thì đổi màu nhẹ */
+.show-pwd-row label:hover {
+  color: var(--primary);
+}
+/* Gom tất cả các loại input vào chung một định dạng để không bị mất khung */
+input[type="tel"],
+input[type="password"],
+input[type="text"] { 
+  width: 100%;
+  height: 46px;
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  padding: 0 14px;
+  font-size: 0.9rem;
+  color: var(--text);
+  background: #ffffff;
+  outline: none;
+  box-sizing: border-box; /* Đảm bảo kích thước không bị lệch */
+  transition: all 0.2s ease;
+}
+
+/* Hiệu ứng khi click vào ô */
+input:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(0, 100, 240, 0.12);
+}
+/* Định dạng dòng thông báo lỗi */
+.error-msg {
+  display: none; /* Mặc định ẩn đi */
+  color: #e53e3e;
+  font-size: 0.75rem;
+  margin-top: 5px;
+  font-weight: 500;
+  animation: fadeIn 0.3s ease; /* Hiệu ứng hiện hình nhẹ nhàng */
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-5px); }
+  to { opacity: 1; transform: translateY(0); }
+}

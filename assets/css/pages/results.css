@@ -1,0 +1,839 @@
+/* ============================================================
+   results.css — Shared styles for all results pages
+   (bus, flight, train)
+   ============================================================ */
+
+/* ── HEADER SEARCH BAR ── */
+.header-search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(255,255,255,0.12);
+  border: 1.5px solid rgba(255,255,255,0.22);
+  border-radius: 30px;
+  padding: 8px 8px 8px 16px;
+  font-size: 13.5px;
+  color: white;
+  flex: 1;
+  min-width: 0;
+  margin: 0 24px;
+  overflow: hidden;
+}
+.hs-seg { display: flex; align-items: center; gap: 6px; font-weight: 500; white-space: nowrap; }
+.hs-arrow { color: var(--gold); font-weight: 700; margin: 0 2px; }
+.hs-sep { color: rgba(255,255,255,0.3); }
+.hs-date { color: rgba(255,255,255,0.75); white-space: nowrap; }
+.hs-class { color: rgba(255,255,255,0.75); font-size: 13px; white-space: nowrap; }
+.hs-edit {
+  margin-left: auto;
+  flex-shrink: 0;          /* không bao giờ bị ép nhỏ */
+  padding: 6px 16px;
+  background: var(--gold);
+  color: var(--navy-deeper);
+  border: none;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background 0.2s;
+  white-space: nowrap;
+  position: relative;      /* nổi trên overflow:hidden của container */
+  z-index: 1;
+}
+.hs-edit:hover { background: var(--gold-dark); }
+
+/* ── BREADCRUMB ── */
+.breadcrumb {
+  background: white;
+  border-bottom: 1px solid var(--gray-light);
+  padding: 10px 0;
+}
+.breadcrumb-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--gray);
+}
+.breadcrumb-inner a {
+  color: var(--navy);
+  text-decoration: none;
+  font-weight: 500;
+}
+.breadcrumb-inner a:hover { text-decoration: underline; }
+.breadcrumb-sep { color: var(--gray); }
+.breadcrumb-inner span:last-child { color: var(--text-mid); font-weight: 500; }
+
+/* ── PAGE LAYOUT ── */
+.main-wrap {
+  max-width: 1200px;
+  margin: 28px auto 60px;
+  padding: 0 24px;
+  display: flex;
+  gap: 24px;
+  align-items: flex-start;
+}
+
+/* ── SIDEBAR ── */
+.sidebar {
+  width: 256px;
+  flex-shrink: 0;
+  background: white;
+  border-radius: 16px;
+  border: 1px solid var(--gray-light);
+  overflow: hidden;
+  position: sticky;
+  top: 80px;
+}
+.sidebar-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 18px;
+  border-bottom: 1px solid var(--gray-light);
+  background: var(--off-white);
+}
+.sidebar-header h3 {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-dark);
+  font-family: 'Lexend', sans-serif;
+}
+.btn-reset {
+  font-size: 12px;
+  color: var(--navy);
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+  font-family: inherit;
+  padding: 0;
+}
+.btn-reset:hover { text-decoration: underline; }
+
+.filter-section {
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--gray-light);
+}
+.filter-section:last-child { border-bottom: none; }
+.filter-title {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--text-mid);
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  margin-bottom: 12px;
+}
+
+/* Price range */
+.price-range input[type="range"] {
+  width: 100%;
+  accent-color: var(--navy);
+  height: 4px;
+  cursor: pointer;
+}
+.price-labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--gray);
+  margin-top: 8px;
+}
+.price-val { color: var(--navy); font-weight: 600; }
+
+/* Time chips (2-col grid) */
+.time-chips {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 7px;
+}
+.time-chip {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 8px 4px;
+  border: 1.5px solid var(--gray-light);
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.18s;
+  background: var(--off-white);
+  text-align: center;
+}
+.time-chip.selected {
+  border-color: var(--navy);
+  background: #EEF4FF;
+}
+.time-chip-icon { font-size: 16px; }
+.time-chip-label { font-size: 11px; font-weight: 600; color: var(--text-dark); }
+.time-chip-range { font-size: 10px; color: var(--gray); }
+.time-chip.selected .time-chip-label { color: var(--navy); }
+
+/* Stop chips (flight only) */
+.stop-chips { display: flex; flex-wrap: wrap; gap: 7px; }
+.stop-chip {
+  padding: 5px 13px;
+  border-radius: 20px;
+  border: 1.5px solid var(--gray-light);
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--text-mid);
+  cursor: pointer;
+  background: var(--off-white);
+  transition: all 0.18s;
+}
+.stop-chip.selected {
+  background: #EEF4FF;
+  border-color: var(--navy);
+  color: var(--navy);
+  font-weight: 600;
+}
+
+/* Checkbox filter list */
+.filter-options { display: flex; flex-direction: column; gap: 9px; }
+.filter-opt {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  cursor: pointer;
+  font-size: 13.5px;
+  color: var(--text-mid);
+}
+.filter-opt input[type="checkbox"] {
+  accent-color: var(--navy);
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+.filter-opt-label { flex: 1; }
+.filter-count {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--gray);
+  background: var(--gray-light);
+  padding: 1px 7px;
+  border-radius: 10px;
+}
+
+/* ── RESULTS COLUMN ── */
+.results-col { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 14px; }
+
+/* Date tabs */
+.date-tabs {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding-bottom: 2px;
+}
+.date-tabs::-webkit-scrollbar { display: none; }
+.date-tab {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 9px 18px;
+  border-radius: 10px;
+  border: 1.5px solid var(--gray-light);
+  background: white;
+  cursor: pointer;
+  font-family: inherit;
+  white-space: nowrap;
+  transition: all 0.18s;
+  flex-shrink: 0;
+}
+.date-tab:hover { border-color: var(--navy); background: #EEF4FF; }
+.date-tab.active {
+  border-color: var(--navy);
+  background: var(--navy);
+  color: white;
+}
+.date-tab-day { font-size: 11.5px; font-weight: 500; color: var(--gray); }
+.date-tab.active .date-tab-day { color: rgba(255,255,255,0.75); }
+.date-tab-date { font-size: 14px; font-weight: 700; color: var(--text-dark); }
+.date-tab.active .date-tab-date { color: white; }
+.date-tab-price { font-size: 11px; color: #22c55e; font-weight: 600; }
+.date-tab.active .date-tab-price { color: var(--gold); }
+
+/* Results bar */
+.results-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 10px 16px;
+  background: white;
+  border-radius: 10px;
+  border: 1px solid var(--gray-light);
+}
+.results-count { font-size: 14px; color: var(--text-mid); }
+.results-count strong { color: var(--text-dark); }
+.sort-wrap { display: flex; align-items: center; gap: 8px; }
+.sort-label { font-size: 13px; color: var(--gray); white-space: nowrap; }
+.sort-btns { display: flex; gap: 6px; flex-wrap: wrap; }
+.sort-btn {
+  padding: 5px 13px;
+  border-radius: 20px;
+  border: 1.5px solid var(--gray-light);
+  background: white;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--text-mid);
+  cursor: pointer;
+  font-family: inherit;
+  transition: all 0.18s;
+  white-space: nowrap;
+}
+.sort-btn:hover { border-color: var(--navy); color: var(--navy); }
+.sort-btn.active {
+  background: var(--navy);
+  border-color: var(--navy);
+  color: white;
+  font-weight: 600;
+}
+
+/* ── SHARED CARD ELEMENTS ── */
+.price-orig {
+  font-size: 12px;
+  color: var(--gray);
+  text-decoration: line-through;
+}
+.price-main {
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--text-dark);
+  font-family: 'Lexend', sans-serif;
+  white-space: nowrap;
+}
+.price-main.sale { color: #E02020; }
+.price-unit { font-size: 11.5px; color: var(--gray); margin-top: 1px; }
+
+.sale-tag {
+  margin-left: auto;
+  background: linear-gradient(90deg, #FF4E42, #FF7A3D);
+  color: white;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 4px 11px;
+  border-radius: 20px;
+  white-space: nowrap;
+}
+
+.amenity {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12.5px;
+  color: var(--text-mid);
+  background: var(--off-white);
+  border: 1px solid var(--gray-light);
+  border-radius: 20px;
+  padding: 4px 11px;
+  white-space: nowrap;
+}
+.amenity-icon { font-size: 13px; }
+
+.btn-book {
+  background: var(--gold);
+  color: var(--navy-deeper);
+  border: none;
+  border-radius: 10px;
+  padding: 11px 22px;
+  font-size: 14px;
+  font-weight: 700;
+  font-family: 'Lexend', sans-serif;
+  cursor: pointer;
+  transition: all 0.2s;
+  width: 100%;
+  white-space: nowrap;
+}
+.btn-book:hover {
+  background: var(--gold-dark);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 16px rgba(255,197,0,0.4);
+}
+
+.star { color: #FBBF24; }
+
+/* ────────────────────────────────────────
+   BUS / XE KHÁCH CARDS
+   ──────────────────────────────────────── */
+.trip-card {
+  background: white;
+  border-radius: 14px;
+  border: 1.5px solid var(--gray-light);
+  overflow: hidden;
+  transition: box-shadow 0.2s, border-color 0.2s;
+}
+.trip-card:hover {
+  border-color: #B8CCEE;
+  box-shadow: 0 6px 28px rgba(0,60,150,0.10);
+}
+.trip-card-top {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 18px 20px;
+}
+.trip-card-bottom {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 10px 20px 14px;
+  border-top: 1px solid var(--gray-light);
+  background: var(--off-white);
+}
+
+/* Bus info column */
+.bus-info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  min-width: 130px;
+}
+.bus-logo { font-size: 26px; }
+.bus-meta { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+.bus-name { font-size: 15px; font-weight: 700; color: var(--text-dark); }
+.bus-type-badge {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 9px;
+  border-radius: 10px;
+  background: var(--gray-light);
+  color: var(--text-mid);
+}
+.bus-type-badge.limousine { background: #EDE9FE; color: #5B21B6; }
+.bus-type-badge.sleeper   { background: #DBEAFE; color: #1D4ED8; }
+.bus-rating { font-size: 12.5px; color: var(--gray); }
+.bus-rating .star { font-size: 13px; }
+
+/* Times row */
+.trip-times {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  justify-content: center;
+}
+.time-point { text-align: center; }
+.time-big {
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--text-dark);
+  font-family: 'Lexend', sans-serif;
+}
+.time-city { font-size: 12px; color: var(--gray); margin-top: 2px; }
+
+.trip-line {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+}
+.duration-badge {
+  font-size: 11.5px;
+  color: var(--text-mid);
+  font-weight: 600;
+  background: var(--gray-light);
+  padding: 3px 10px;
+  border-radius: 10px;
+  white-space: nowrap;
+}
+.trip-line-bar {
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, var(--navy), var(--gold));
+  border-radius: 2px;
+  position: relative;
+}
+
+/* CTA column */
+.trip-cta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+  min-width: 130px;
+}
+.trip-price { text-align: right; }
+.seat-left {
+  font-size: 12px;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 20px;
+  white-space: nowrap;
+}
+.seat-left.few {
+  background: #FFF3E0;
+  color: #E65100;
+}
+.seat-left.ok {
+  background: #E8F5E9;
+  color: #2E7D32;
+}
+
+/* ────────────────────────────────────────
+   FLIGHT CARDS
+   ──────────────────────────────────────── */
+.flight-card {
+  background: white;
+  border-radius: 14px;
+  border: 1.5px solid var(--gray-light);
+  overflow: hidden;
+  transition: box-shadow 0.2s, border-color 0.2s;
+}
+.flight-card:hover {
+  border-color: #B8CCEE;
+  box-shadow: 0 6px 28px rgba(0,60,150,0.10);
+}
+.flight-card-top {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 18px 20px;
+}
+.flight-card-bottom {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 10px 20px 14px;
+  border-top: 1px solid var(--gray-light);
+  background: var(--off-white);
+}
+
+.airline-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 148px;
+}
+.airline-logo { font-size: 26px; }
+.airline-meta { display: flex; align-items: center; gap: 8px; }
+.airline-name { font-size: 14px; font-weight: 700; color: var(--text-dark); }
+.airline-code { font-size: 12px; color: var(--gray); background: var(--gray-light); padding: 2px 8px; border-radius: 6px; }
+.airline-rating { font-size: 12.5px; color: var(--gray); }
+.flight-class-badge {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 9px;
+  border-radius: 10px;
+  background: var(--gray-light);
+  color: var(--text-mid);
+  align-self: flex-start;
+}
+.flight-class-badge.business { background: #FEF3C7; color: #92400E; }
+
+/* Flight route */
+.flight-route {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  justify-content: center;
+}
+.route-point { text-align: center; }
+.route-iata {
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--text-dark);
+  font-family: 'Lexend', sans-serif;
+  letter-spacing: 1px;
+}
+.route-city { font-size: 11.5px; color: var(--gray); margin-top: 1px; }
+.route-time { font-size: 15px; font-weight: 700; color: var(--navy); margin-top: 3px; }
+
+.flight-middle {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+.flight-duration {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-mid);
+  background: var(--gray-light);
+  padding: 3px 10px;
+  border-radius: 10px;
+  white-space: nowrap;
+}
+.flight-line-wrap {
+  position: relative;
+  width: 100%;
+  display: flex;
+  align-items: center;
+}
+.flight-line-bar {
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, var(--navy), var(--gold));
+  border-radius: 2px;
+}
+.plane-icon {
+  position: absolute;
+  right: 0;
+  font-size: 14px;
+  background: white;
+  padding-left: 2px;
+}
+.flight-stops {
+  font-size: 11px;
+  padding: 2px 10px;
+  border-radius: 10px;
+  font-weight: 600;
+  background: var(--gray-light);
+  color: var(--gray);
+}
+.flight-stops.direct { background: #DCFCE7; color: #15803D; }
+
+/* Flight CTA */
+.flight-cta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+  min-width: 130px;
+}
+.flight-price { text-align: right; }
+.seats-left {
+  font-size: 12px;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 20px;
+  white-space: nowrap;
+}
+.seats-left.few { background: #FFF3E0; color: #E65100; }
+.seats-left.ok  { background: #E8F5E9; color: #2E7D32; }
+
+/* ────────────────────────────────────────
+   TRAIN CARDS
+   ──────────────────────────────────────── */
+.train-card {
+  background: white;
+  border-radius: 14px;
+  border: 1.5px solid var(--gray-light);
+  overflow: hidden;
+  transition: box-shadow 0.2s, border-color 0.2s;
+}
+.train-card:hover {
+  border-color: #B8CCEE;
+  box-shadow: 0 6px 28px rgba(0,60,150,0.10);
+}
+
+.train-banner {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 20px;
+  background: linear-gradient(90deg, var(--navy-deeper), var(--navy));
+  color: white;
+}
+.train-number {
+  font-family: 'Lexend', sans-serif;
+  font-size: 16px;
+  font-weight: 800;
+  background: var(--gold);
+  color: var(--navy-deeper);
+  padding: 2px 10px;
+  border-radius: 6px;
+}
+.train-name { font-size: 13px; font-weight: 500; opacity: 0.85; }
+.train-badge {
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 2px 10px;
+  border-radius: 10px;
+  margin-left: auto;
+}
+.train-badge.express { background: rgba(34,197,94,0.2); color: #86efac; }
+.train-badge.night   { background: rgba(139,92,246,0.2); color: #c4b5fd; }
+.train-badge.regular { background: rgba(255,255,255,0.15); color: rgba(255,255,255,0.8); }
+
+.train-card-top {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 18px 20px;
+}
+
+.station-info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  min-width: 100px;
+}
+.train-logo { font-size: 26px; }
+.train-route-code {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--gray);
+  letter-spacing: 0.5px;
+}
+
+/* Train route */
+.train-route {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  justify-content: center;
+}
+.route-station { font-size: 13px; font-weight: 700; color: var(--text-dark); }
+
+.train-middle {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+.train-duration {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-mid);
+  white-space: nowrap;
+}
+.train-line-wrap {
+  position: relative;
+  width: 100%;
+  display: flex;
+  align-items: center;
+}
+.track-line {
+  width: 100%;
+  height: 3px;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--navy) 0px,
+    var(--navy) 12px,
+    transparent 12px,
+    transparent 18px
+  );
+  border-radius: 2px;
+}
+.train-icon {
+  position: absolute;
+  right: 0;
+  font-size: 16px;
+  background: white;
+  padding-left: 2px;
+}
+.train-stops-badge {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 10px;
+  border-radius: 10px;
+  background: #EEF2F8;
+  color: var(--gray);
+  white-space: nowrap;
+}
+
+/* Train CTA */
+.train-cta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+  min-width: 130px;
+}
+.train-price { text-align: right; }
+.seats-avail {
+  font-size: 12px;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 20px;
+  white-space: nowrap;
+}
+.seats-avail.few { background: #FFF3E0; color: #E65100; }
+.seats-avail.ok  { background: #E8F5E9; color: #2E7D32; }
+
+/* Seat class strip */
+.seat-classes-strip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 10px 20px 14px;
+  border-top: 1px solid var(--gray-light);
+  background: var(--off-white);
+}
+.seat-class-pill {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--text-mid);
+  background: white;
+  border: 1.5px solid var(--gray-light);
+  border-radius: 20px;
+  padding: 5px 12px;
+  cursor: pointer;
+  transition: all 0.18s;
+  white-space: nowrap;
+}
+.seat-class-pill.selected {
+  border-color: var(--navy);
+  background: #EEF4FF;
+  color: var(--navy);
+  font-weight: 700;
+}
+.seat-class-pill:hover:not(.selected) {
+  border-color: #B8CCEE;
+  color: var(--text-dark);
+}
+.pill-price {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--navy);
+  background: var(--gray-light);
+  padding: 1px 7px;
+  border-radius: 8px;
+}
+.seat-class-pill.selected .pill-price {
+  background: rgba(0,96,196,0.12);
+  color: var(--navy);
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 960px) {
+  .main-wrap { flex-direction: column; }
+  .sidebar {
+    width: 100%;
+    position: static;
+  }
+  .trip-card-top,
+  .flight-card-top,
+  .train-card-top { flex-wrap: wrap; }
+  .trip-cta,
+  .flight-cta,
+  .train-cta {
+    align-items: stretch;
+    min-width: 100%;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .btn-book { width: auto; }
+}
+
+@media (max-width: 600px) {
+  .main-wrap { padding: 0 12px; margin-top: 16px; }
+  .header-search { display: none; }
+  .trip-times, .flight-route, .train-route { gap: 8px; }
+  .time-big, .route-iata { font-size: 18px; }
+  .sort-btns { display: none; }
+  .seat-classes-strip { gap: 6px; }
+}

@@ -1,0 +1,776 @@
+/* ================================
+   BIẾN MÀU - dùng chung toàn trang
+   ================================ */
+:root {
+  --blue: #0060C4;
+  --blue-dark: #004A9C;
+  --yellow: #FFC500;
+  --white: #FFFFFF;
+  --bg: #F8FAFF;
+  --border: #E2E8F0;
+  --text: #0D1F3C;
+  --text-gray: #8B9AB5;
+  --green: #16A34A;
+  --green-bg: #DCFCE7;
+  --red: #DC2626;
+  --red-bg: #FEE2E2;
+}
+
+/* ================================
+   RESET CƠ BẢN
+   ================================ */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Be Vietnam Pro', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+/* ================================
+   HEADER
+   ================================ */
+header {
+  background: var(--blue);
+  padding: 14px 24px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.header-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* Logo */
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+}
+
+.logo-icon {
+  width: 38px;
+  height: 38px;
+  background: var(--yellow);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Lexend', sans-serif;
+  font-weight: 800;
+  font-size: 14px;
+  color: var(--blue-dark);
+}
+
+.logo-text {
+  font-family: 'Lexend', sans-serif;
+  font-weight: 700;
+  font-size: 20px;
+  color: white;
+}
+
+.logo-text span {
+  color: var(--yellow);
+}
+
+/* Nav links */
+.nav {
+  display: flex;
+  gap: 4px;
+}
+
+.nav a {
+  color: rgba(255, 255, 255, 0.75);
+  text-decoration: none;
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.nav a:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: white;
+}
+
+.nav a.active {
+  background: rgba(255, 255, 255, 0.15);
+  color: white;
+}
+
+/* ================================
+   HERO (phần đầu trang)
+   ================================ */
+.page-hero {
+  background: linear-gradient(135deg, #00367A, #0060C4);
+  padding: 32px 24px;
+}
+
+.hero-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.page-hero-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.page-hero-icon {
+  font-size: 44px;
+}
+
+.page-hero-title {
+  font-family: 'Lexend', sans-serif;
+  font-size: 26px;
+  font-weight: 800;
+  color: white;
+}
+
+.page-hero-sub {
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 14px;
+  margin-top: 4px;
+}
+
+/* 3 ô thống kê */
+.stats-row {
+  display: flex;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.stat-box {
+  padding: 14px 24px;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.1);
+  border-right: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.stat-box:last-child {
+  border-right: none;
+}
+
+.stat-num {
+  font-family: 'Lexend', sans-serif;
+  font-size: 26px;
+  font-weight: 800;
+  color: white;
+}
+
+.stat-num.green { color: #4ADE80; }
+.stat-num.gold  { color: var(--yellow); }
+
+.stat-label {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.55);
+  margin-top: 4px;
+}
+
+/* ================================
+   NỘI DUNG CHÍNH
+   ================================ */
+.main-wrap {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 28px 24px 60px;
+}
+
+/* ================================
+   THANH LỌC
+   ================================ */
+.filter-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+}
+
+/* Ô tìm kiếm */
+.search-input-wrap {
+  flex: 1;
+  min-width: 220px;
+  position: relative;
+}
+
+.search-icon {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 15px;
+}
+
+.search-input {
+  width: 100%;
+  height: 42px;
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  padding: 0 14px 0 38px;
+  font-size: 14px;
+  font-family: inherit;
+  background: white;
+  outline: none;
+}
+
+.search-input:focus {
+  border-color: var(--blue);
+}
+
+/* Tab lọc trạng thái */
+.filter-tabs {
+  display: flex;
+  background: white;
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  padding: 4px;
+  gap: 2px;
+}
+
+.filter-tab {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: 7px;
+  border: none;
+  background: transparent;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-gray);
+  cursor: pointer;
+  font-family: inherit;
+  white-space: nowrap;
+}
+
+.filter-tab.active {
+  background: var(--blue);
+  color: white;
+  font-weight: 600;
+}
+
+.filter-tab:hover:not(.active) {
+  background: var(--bg);
+}
+
+.tab-count {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 1px 7px;
+  border-radius: 20px;
+  background: rgba(0, 0, 0, 0.08);
+}
+
+.filter-tab.active .tab-count {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+.tab-count.green { background: var(--green-bg); color: var(--green); }
+.tab-count.red   { background: var(--red-bg);   color: var(--red); }
+
+/* Dropdown sắp xếp */
+.sort-select {
+  height: 42px;
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  padding: 0 14px;
+  font-size: 13px;
+  font-family: inherit;
+  background: white;
+  cursor: pointer;
+  outline: none;
+}
+
+/* ================================
+   DANH SÁCH VÉ
+   ================================ */
+.ticket-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* ================================
+   THẺ VÉ
+   ================================ */
+.ticket-card {
+  background: white;
+  border-radius: 14px;
+  border: 1.5px solid var(--border);
+  overflow: hidden;
+  cursor: pointer;
+  transition: box-shadow 0.2s, transform 0.2s;
+}
+
+.ticket-card:hover {
+  box-shadow: 0 6px 20px rgba(0, 60, 180, 0.1);
+  transform: translateY(-2px);
+}
+
+/* Đường viền màu bên trái theo trạng thái */
+.ticket-card.upcoming  { border-left: 4px solid var(--green); }
+.ticket-card.completed { border-left: 4px solid var(--blue); }
+.ticket-card.cancelled { border-left: 4px solid var(--red); }
+
+/* Phần chính của thẻ */
+.ticket-main {
+  padding: 18px 20px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+/* Icon xe */
+.transport-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: #EEF4FF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  flex-shrink: 0;
+}
+
+/* Thông tin tuyến đường */
+.route-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.route-code {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Mã vé */
+.ticket-code {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-gray);
+  background: var(--bg);
+  padding: 2px 8px;
+  border-radius: 5px;
+  letter-spacing: 0.5px;
+}
+
+/* Badge trạng thái */
+.status-badge {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 20px;
+}
+
+.status-badge.upcoming  { background: var(--green-bg); color: var(--green); }
+.status-badge.completed { background: #EEF4FF; color: var(--blue); }
+.status-badge.cancelled { background: var(--red-bg); color: var(--red); }
+
+/* Tên thành phố */
+.route-stops {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.stop-city {
+  font-family: 'Lexend', sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+/* Đường kẻ giữa 2 thành phố */
+.route-line-wrap {
+  flex: 1;
+  max-width: 130px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.duration-label {
+  font-size: 10px;
+  color: var(--text-gray);
+  white-space: nowrap;
+}
+
+.route-line-bar {
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(to right, var(--blue), var(--yellow));
+  border-radius: 2px;
+  position: relative;
+}
+
+/* 2 chấm 2 đầu đường kẻ */
+.route-line-bar::before,
+.route-line-bar::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+}
+
+.route-line-bar::before { left: 0;  background: var(--blue); }
+.route-line-bar::after  { right: 0; background: var(--yellow); }
+
+/* Chip thông tin nhỏ (ngày, ghế...) */
+.route-meta-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.meta-chip {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  color: var(--text-gray);
+}
+
+/* Cột giá */
+.ticket-price-col {
+  text-align: right;
+  flex-shrink: 0;
+}
+
+.ticket-price {
+  font-family: 'Lexend', sans-serif;
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--blue);
+}
+
+.price-points {
+  font-size: 11px;
+  color: #CA8A04;
+  margin-top: 3px;
+}
+
+/* Nút hành động */
+.ticket-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.btn-action {
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  white-space: nowrap;
+}
+
+.btn-action.primary { background: var(--yellow); color: var(--blue-dark); }
+.btn-action.primary:hover { background: #E6AF00; }
+
+.btn-action.outline {
+  background: white;
+  color: var(--text-gray);
+  border: 1.5px solid var(--border);
+}
+.btn-action.outline:hover { border-color: var(--blue); color: var(--blue); }
+
+.btn-action.danger { background: var(--red-bg); color: var(--red); }
+.btn-action.danger:hover { background: #FCA5A5; }
+
+.btn-action.disabled {
+  background: var(--bg);
+  color: var(--text-gray);
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+/* ================================
+   PHẦN DƯỚI THẺ VÉ
+   ================================ */
+.ticket-bottom {
+  padding: 10px 20px;
+  background: var(--bg);
+  border-top: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.company-badge {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.company-logo {
+  width: 26px;
+  height: 26px;
+  background: var(--border);
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+}
+
+.ticket-amenities {
+  display: flex;
+  gap: 10px;
+}
+
+.amenity {
+  font-size: 12px;
+  color: var(--text-gray);
+}
+
+.btn-view-detail {
+  margin-left: auto;
+  background: none;
+  border: none;
+  font-size: 12px;
+  color: var(--blue);
+  font-weight: 600;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.btn-view-detail:hover {
+  text-decoration: underline;
+}
+
+/* ================================
+   ĐẾM NGƯỢC (vé sắp đi)
+   ================================ */
+.countdown-bar {
+  background: var(--green-bg);
+  border-top: 1px solid #A7F3D0;
+  padding: 10px 20px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.countdown-text {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--green);
+}
+
+.countdown-clock {
+  margin-left: auto;
+  display: flex;
+  gap: 6px;
+}
+
+.clock-unit {
+  background: var(--green);
+  color: white;
+  border-radius: 6px;
+  padding: 4px 10px;
+  font-family: 'Lexend', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  text-align: center;
+  line-height: 1;
+}
+
+.clock-unit span {
+  display: block;
+  font-size: 9px;
+  opacity: 0.8;
+  margin-top: 2px;
+  font-weight: 400;
+}
+
+/* ================================
+   TRẠNG THÁI TRỐNG
+   ================================ */
+.empty-state {
+  text-align: center;
+  padding: 60px 24px;
+  background: white;
+  border-radius: 14px;
+  border: 1.5px solid var(--border);
+}
+
+.empty-icon  { font-size: 50px; opacity: 0.4; margin-bottom: 14px; }
+.empty-title { font-size: 18px; font-weight: 700; margin-bottom: 6px; }
+.empty-sub   { font-size: 14px; color: var(--text-gray); margin-bottom: 20px; }
+
+.btn-book-new {
+  display: inline-block;
+  background: var(--yellow);
+  color: var(--blue-dark);
+  font-weight: 700;
+  font-size: 14px;
+  padding: 11px 24px;
+  border-radius: 10px;
+  text-decoration: none;
+}
+
+.btn-book-new:hover {
+  background: #E6AF00;
+}
+
+/* ================================
+   DRAWER (panel chi tiết)
+   ================================ */
+
+/* Nền tối phía sau */
+.drawer-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 20, 60, 0.4);
+  z-index: 400;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s, visibility 0.3s;
+}
+
+.drawer-overlay.open {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* Panel trượt từ phải */
+.drawer-panel {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 480px;
+  max-width: 100vw;
+  background: var(--bg);
+  z-index: 401;
+  transform: translateX(100%);
+  transition: transform 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  box-shadow: -4px 0 30px rgba(0, 0, 0, 0.15);
+}
+
+.drawer-panel.open {
+  transform: translateX(0);
+}
+
+/* Header của drawer */
+.dr-header {
+  background: linear-gradient(135deg, #00367A, #0060C4);
+  padding: 18px 22px;
+}
+
+.dr-toprow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.dr-title {
+  font-family: 'Lexend', sans-serif;
+  font-size: 17px;
+  font-weight: 700;
+  color: white;
+}
+
+.dr-close {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  color: white;
+  font-size: 15px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.dr-close:hover {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+/* Nội dung trong drawer */
+.dr-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 20px;
+}
+
+/* ================================
+   RESPONSIVE (mobile)
+   ================================ */
+@media (max-width: 768px) {
+  .hero-inner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .stats-row {
+    width: 100%;
+  }
+
+  .stat-box {
+    flex: 1;
+    padding: 12px 10px;
+  }
+
+  .nav {
+    display: none;
+  }
+
+  .ticket-main {
+    flex-wrap: wrap;
+  }
+
+  .ticket-price-col {
+    display: none;
+  }
+
+  .ticket-actions {
+    flex-direction: row;
+  }
+
+  .drawer-panel {
+    width: 100vw;
+  }
+
+  .filter-tabs {
+    overflow-x: auto;
+    width: 100%;
+  }
+}
